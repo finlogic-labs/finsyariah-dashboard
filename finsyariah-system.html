@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSyariah System — Platform Monitoring Pembiayaan Syariah</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0057B8;--blue-l:#E8F0FC;--blue-m:#3B82F6;
+  --green:#059669;--green-l:#D1FAE5;
+  --orange:#D97706;--orange-l:#FEF3C7;
+  --red:#DC2626;--red-l:#FEE2E2;
+  --sb:#0F1929;--sb2:#1A2840;
+  --td:#0F172A;--tm:#475569;--ts:#94A3B8;
+  --br:#E2E8F0;--cb:#FFFFFF;--pb:#F1F5F9;
+  --fh:'Poppins',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'IBM Plex Mono',monospace;
+  --sh:0 1px 3px rgba(0,0,0,.08);--sm:0 4px 16px rgba(0,0,0,.10);--sl:0 8px 32px rgba(0,0,0,.18);
+  --r:12px;--rs:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:var(--fb);background:var(--pb);color:var(--td);display:flex;height:100vh;overflow:hidden}
+button{cursor:pointer;font-family:var(--fb)}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;min-width:220px;background:var(--sb);display:flex;flex-direction:column;box-shadow:2px 0 16px rgba(0,0,0,.25);position:relative;z-index:20}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo-w{display:flex;align-items:center;gap:10px}
+.logo-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0057B8,#06B6D4);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;color:#fff;font-size:14px;flex-shrink:0}
+.logo-t{font-family:var(--fh);font-weight:700;font-size:13px;color:#fff;line-height:1.1}
+.logo-s{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.8px;text-transform:uppercase}
+.sb-nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-lbl{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.22);padding:8px 8px 3px;margin-top:4px}
+.nav-i{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;color:rgba(255,255,255,.48);font-size:12.5px;font-weight:500;transition:all .15s;position:relative;white-space:nowrap;border:none;background:none;width:100%;text-align:left}
+.nav-i:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.82)}
+.nav-i.active{background:rgba(0,87,184,.38);color:#fff}
+.nav-i.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:55%;background:#3B82F6;border-radius:0 3px 3px 0}
+.nav-i svg{width:15px;height:15px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:9px;font-family:var(--fm)}
+.sb-foot{padding:12px 14px;border-top:1px solid rgba(255,255,255,.07);cursor:pointer;position:relative}
+.sb-user{display:flex;align-items:center;gap:9px}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0057B8,#06B6D4);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:11px;color:#fff;flex-shrink:0}
+.u-name{font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-role{font-size:10px;color:rgba(255,255,255,.38)}
+.profile-dd{position:absolute;bottom:60px;left:10px;width:200px;background:#fff;border-radius:10px;box-shadow:var(--sl);padding:6px;border:1px solid var(--br);display:none;z-index:100}
+.profile-dd.open{display:block}
+.dd-head{padding:12px;border-bottom:1px solid var(--br);margin-bottom:4px}
+.dd-name{font-weight:700;font-size:13px;color:var(--td)}
+.dd-role{font-size:11px;color:var(--ts);margin-top:2px}
+.dd-loc{font-size:11px;color:var(--ts);margin-top:2px;display:flex;align-items:center;gap:4px}
+.dd-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;font-size:12.5px;color:var(--tm);cursor:pointer;transition:background .12s}
+.dd-item:hover{background:var(--pb)}
+.dd-item svg{width:14px;height:14px;color:var(--ts)}
+.dd-sep{height:1px;background:var(--br);margin:4px 0}
+.dd-item.red{color:var(--red)}
+.dd-item.red svg{color:var(--red)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.hdr{background:var(--cb);border-bottom:1px solid var(--br);padding:0 24px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;box-shadow:var(--sh);position:relative;z-index:15}
+.hdr-title{font-family:var(--fh);font-weight:700;font-size:14px;color:var(--td);white-space:nowrap}
+.hdr-div{width:1px;height:18px;background:var(--br)}
+.bc{font-size:11.5px;color:var(--ts)}
+
+/* Search */
+.search-w{flex:1;max-width:360px;margin-left:auto;position:relative}
+.search-inp{display:flex;align-items:center;gap:7px;background:var(--pb);border:1.5px solid var(--br);border-radius:8px;padding:0 10px;height:34px;transition:border-color .15s;width:100%}
+.search-inp:focus-within{border-color:var(--blue-m)}
+.search-inp svg{color:var(--ts);flex-shrink:0;width:13px;height:13px}
+.search-inp input{flex:1;border:none;background:none;outline:none;font-family:var(--fb);font-size:12.5px;color:var(--td)}
+.search-inp input::placeholder{color:var(--ts)}
+.search-dd{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border-radius:9px;box-shadow:var(--sl);border:1px solid var(--br);display:none;z-index:200;max-height:260px;overflow-y:auto}
+.search-dd.open{display:block}
+.s-item{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;transition:background .12s;border-bottom:1px solid var(--br)}
+.s-item:last-child{border-bottom:none}
+.s-item:hover{background:var(--pb)}
+.s-ic{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.s-info .s-name{font-size:12.5px;font-weight:600;color:var(--td)}
+.s-info .s-sub{font-size:11px;color:var(--ts);margin-top:1px}
+.s-badge{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:9px;font-weight:600}
+
+.hdr-acts{display:flex;align-items:center;gap:6px}
+.ic-btn{width:34px;height:34px;border-radius:7px;border:1.5px solid var(--br);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all .15s}
+.ic-btn:hover{border-color:var(--blue-m);background:var(--blue-l)}
+.ic-btn svg{width:15px;height:15px;color:var(--tm)}
+.notif-badge{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font-size:8px;font-weight:700;font-family:var(--fm);display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.date-t{font-size:11px;color:var(--ts);font-family:var(--fm);background:var(--pb);padding:3px 8px;border-radius:6px;border:1px solid var(--br);white-space:nowrap}
+
+/* Notification Panel */
+.notif-panel{position:absolute;top:64px;right:16px;width:320px;background:#fff;border-radius:12px;box-shadow:var(--sl);border:1px solid var(--br);display:none;z-index:200;overflow:hidden}
+.notif-panel.open{display:block;animation:fadeUp .2s ease}
+.np-head{padding:14px 16px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between}
+.np-title{font-family:var(--fh);font-weight:600;font-size:13px;color:var(--td)}
+.np-clear{font-size:11px;color:var(--blue);cursor:pointer;border:none;background:none;font-family:var(--fb)}
+.np-item{padding:12px 16px;border-bottom:1px solid var(--br);cursor:pointer;display:flex;gap:10px;transition:background .12s}
+.np-item:last-child{border-bottom:none}
+.np-item:hover{background:var(--pb)}
+.np-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.np-dot.blue{background:var(--blue)}
+.np-dot.red{background:var(--red)}
+.np-dot.orange{background:var(--orange)}
+.np-dot.green{background:var(--green)}
+.np-text{font-size:12px;color:var(--td);line-height:1.4}
+.np-time{font-size:10px;color:var(--ts);margin-top:3px;font-family:var(--fm)}
+
+/* ── PAGES ── */
+.content{flex:1;overflow-y:auto;padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+.page{display:none}
+.page.active{display:flex;flex-direction:column;gap:18px}
+.pg-hdr{display:flex;align-items:flex-end;justify-content:space-between;flex-shrink:0}
+.pg-t{font-family:var(--fh);font-weight:700;font-size:20px;color:var(--td)}
+.pg-s{font-size:11.5px;color:var(--ts);margin-top:2px}
+
+/* Cards */
+.card{background:var(--cb);border-radius:var(--r);border:1.5px solid var(--br);box-shadow:var(--sh);overflow:hidden}
+.c-hdr{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br)}
+.c-t{font-family:var(--fh);font-weight:600;font-size:13.5px;color:var(--td);display:flex;align-items:center;gap:7px}
+.c-t svg{width:14px;height:14px}
+
+/* KPI Cards */
+.kpi-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--cb);border-radius:var(--r);padding:16px 18px;border:1.5px solid var(--br);box-shadow:var(--sh);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s;animation:fadeUp .4s ease both}
+.kpi:hover{box-shadow:var(--sm);transform:translateY(-1px)}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi.b::after{background:linear-gradient(90deg,var(--blue),var(--blue-m))}
+.kpi.g::after{background:linear-gradient(90deg,var(--green),#10B981)}
+.kpi.o::after{background:linear-gradient(90deg,var(--orange),#F59E0B)}
+.kpi.r::after{background:linear-gradient(90deg,var(--red),#F87171)}
+.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.kpi-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.kpi-icon.b{background:var(--blue-l)}.kpi-icon.g{background:var(--green-l)}.kpi-icon.o{background:var(--orange-l)}.kpi-icon.r{background:var(--red-l)}
+.kpi-icon svg{width:17px;height:17px}
+.kpi-icon.b svg{color:var(--blue)}.kpi-icon.g svg{color:var(--green)}.kpi-icon.o svg{color:var(--orange)}.kpi-icon.r svg{color:var(--red)}
+.kpi-st{font-size:10px;font-weight:600;padding:2px 7px;border-radius:18px}
+.kpi-st.g{background:var(--green-l);color:var(--green)}
+.kpi-st.o{background:var(--orange-l);color:var(--orange)}
+.kpi-st.r{background:var(--red-l);color:var(--red)}
+.kpi-st.b{background:var(--blue-l);color:var(--blue)}
+.kpi-v{font-family:var(--fh);font-size:24px;font-weight:700;color:var(--td);letter-spacing:-1px;line-height:1}
+.kpi-v small{font-size:12px;font-weight:500;color:var(--tm);letter-spacing:0}
+.kpi-l{font-size:11.5px;color:var(--ts);margin-top:4px;font-weight:500}
+
+/* Badges & Status */
+.sb{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:18px;font-size:11px;font-weight:600;white-space:nowrap}
+.sb .d{width:5px;height:5px;border-radius:50%}
+.sb.am{background:var(--green-l);color:var(--green)}.sb.am .d{background:var(--green)}
+.sb.wa{background:var(--orange-l);color:var(--orange)}.sb.wa .d{background:var(--orange)}
+.sb.ri{background:var(--red-l);color:var(--red)}.sb.ri .d{background:var(--red)}
+
+/* Table */
+.tbl-w{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{padding:9px 14px;text-align:left;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--ts);background:var(--pb);border-bottom:1px solid var(--br);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--br);transition:background .12s;cursor:pointer}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#F8FAFC}
+td{padding:11px 14px;font-size:12.5px;vertical-align:middle}
+.biz-i{display:flex;align-items:center;gap:9px}
+.biz-ic{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.biz-n{font-weight:600;color:var(--td);font-size:12.5px}
+.biz-t{font-size:11px;color:var(--ts);margin-top:1px}
+.sbar-w{display:flex;align-items:center;gap:7px}
+.sbar-v{font-family:var(--fm);font-size:12px;font-weight:500;min-width:22px;text-align:right}
+.sbar{flex:1;height:5px;background:var(--br);border-radius:99px;overflow:hidden;min-width:48px}
+.sbar-f{height:100%;border-radius:99px}
+
+/* Buttons */
+.btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;border:1.5px solid var(--br);background:#fff;color:var(--tm);transition:all .15s;font-family:var(--fb)}
+.btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#0049A0}
+.btn.gre{background:var(--green);border-color:var(--green);color:#fff}
+.btn.gre:hover{background:#047857}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#B91C1C}
+.btn.sm{padding:4px 10px;font-size:11px}
+.btn.lg{padding:10px 22px;font-size:14px;font-weight:600}
+
+/* Alert items */
+.al-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--br);cursor:pointer;transition:background .12s}
+.al-item:last-child{border-bottom:none}
+.al-item:hover{background:var(--pb)}
+.al-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.al-dot.r{background:var(--red);box-shadow:0 0 0 3px var(--red-l)}
+.al-dot.o{background:var(--orange);box-shadow:0 0 0 3px var(--orange-l)}
+.al-body{flex:1;min-width:0}
+.al-n{font-weight:600;font-size:12.5px;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-d{font-size:11.5px;color:var(--ts);margin-top:1px}
+.al-t{font-size:10px;color:var(--ts);font-family:var(--fm);white-space:nowrap}
+.pulse{animation:pulse 2s infinite}
+
+/* Modals */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--sl);animation:modalIn .22s cubic-bezier(.34,1.56,.64,1)}
+.modal.lg{width:820px}
+.modal.sm{width:420px}
+.m-hdr{padding:20px 22px 16px;border-bottom:1px solid var(--br);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2}
+.m-title{font-family:var(--fh);font-weight:700;font-size:16px;color:var(--td)}
+.m-sub{font-size:11.5px;color:var(--ts);margin-top:3px}
+.x-btn{width:30px;height:30px;border-radius:7px;border:1.5px solid var(--br);display:flex;align-items:center;justify-content:center;background:none;color:var(--tm);flex-shrink:0}
+.x-btn:hover{background:var(--pb)}
+.m-body{padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+
+/* Charts */
+.chart-w{padding:16px 16px 10px}
+canvas{width:100%!important}
+
+/* Grid helpers */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* Detail cards */
+.dc{background:var(--pb);border-radius:9px;padding:12px 14px;border:1px solid var(--br)}
+.dc-t{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--ts);margin-bottom:10px}
+.dc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.dc-row:last-child{margin-bottom:0}
+.dc-k{font-size:12px;color:var(--tm)}
+.dc-v{font-size:12px;font-weight:600;color:var(--td)}
+
+/* Trust bars */
+.tr-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tr-l{font-size:11.5px;color:var(--tm);min-width:135px}
+.tr-b{flex:1;height:5px;background:var(--br);border-radius:99px}
+.tr-f{height:100%;border-radius:99px}
+.tr-v{font-family:var(--fm);font-size:11px;font-weight:600;min-width:26px;text-align:right}
+
+/* Score circles */
+.sc-c{width:52px;height:52px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.sc-c .n{font-size:18px;font-weight:700;font-family:var(--fh);line-height:1}
+.sc-c .l{font-size:9px;font-weight:500;margin-top:1px}
+.sc-c.u{background:#EFF6FF;border:2px solid #BFDBFE;color:#1D4ED8}
+.sc-c.k{background:#F0FDF4;border:2px solid #BBF7D0;color:#15803D}
+
+/* Anomaly items */
+.an-i{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:8px;border:1px solid}
+.an-i.w{background:#FFFBEB;border-color:#FDE68A}
+.an-i.e{background:#FEF2F2;border-color:#FECACA}
+.an-i.i{background:#EFF6FF;border-color:#BFDBFE}
+.an-i svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
+.an-i.w svg{color:var(--orange)}.an-i.e svg{color:var(--red)}.an-i.i svg{color:var(--blue)}
+.an-t{font-size:12px;color:var(--td);line-height:1.45}
+
+/* Reko box */
+.rk{padding:12px 14px;border-radius:9px;background:linear-gradient(135deg,#EFF6FF,#F0FDF4);border:1px solid #BFDBFE;display:flex;gap:9px}
+.rk svg{width:15px;height:15px;color:var(--blue);flex-shrink:0;margin-top:2px}
+.rk-t{font-size:12.5px;color:var(--td);line-height:1.5}
+
+/* Form elements */
+.form-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row{display:flex;flex-direction:column;gap:5px}
+.form-row.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:var(--tm)}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;padding:8px 11px;border:1.5px solid var(--br);border-radius:8px;font-family:var(--fb);font-size:13px;color:var(--td);outline:none;transition:border-color .15s;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-m)}
+.file-area{border:2px dashed var(--br);border-radius:9px;padding:18px;text-align:center;cursor:pointer;transition:all .15s;background:#FAFAFA}
+.file-area:hover{border-color:var(--blue-m);background:var(--blue-l)}
+.file-area svg{width:28px;height:28px;color:var(--ts);margin:0 auto 8px;display:block}
+.file-area p{font-size:12px;color:var(--ts)}
+.file-area .ft{font-size:11px;color:var(--ts);margin-top:3px}
+
+/* Insight cards */
+.ins-c{background:var(--cb);border-radius:10px;border:1.5px solid var(--br);padding:14px 16px;cursor:pointer;transition:all .18s}
+.ins-c:hover{box-shadow:var(--sm);border-color:var(--blue-m);transform:translateY(-1px)}
+.ins-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ins-t{font-family:var(--fh);font-weight:600;font-size:12.5px;color:var(--td);margin-bottom:5px}
+.ins-d{font-size:11.5px;color:var(--ts);line-height:1.5}
+.ins-tag{display:inline-block;margin-top:8px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:9px}
+
+/* SyariBot */
+.chat-w{display:flex;flex-direction:column;height:100%;gap:0}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg-b{display:flex;gap:9px;align-items:flex-end}
+.msg-b.user{flex-direction:row-reverse}
+.msg-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.msg-av.bot{background:linear-gradient(135deg,#0057B8,#06B6D4);color:#fff}
+.msg-av.user{background:var(--blue-l);color:var(--blue)}
+.bubble{max-width:76%;padding:9px 13px;border-radius:12px;font-size:12.5px;line-height:1.55}
+.bubble.bot{background:var(--pb);color:var(--td);border-radius:4px 12px 12px 12px}
+.bubble.user{background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px}
+.chat-inp{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--br);background:var(--cb)}
+.chat-inp input{flex:1;padding:9px 12px;border:1.5px solid var(--br);border-radius:8px;font-family:var(--fb);font-size:13px;outline:none}
+.chat-inp input:focus{border-color:var(--blue-m)}
+.chat-inp button{padding:9px 16px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;font-family:var(--fb)}
+.bot-typing{display:flex;gap:4px;align-items:center;padding:9px 13px}
+.bot-typing span{width:6px;height:6px;border-radius:50%;background:var(--ts);animation:blink 1.2s infinite}
+.bot-typing span:nth-child(2){animation-delay:.2s}
+.bot-typing span:nth-child(3){animation-delay:.4s}
+
+/* Monitoring stats */
+.mon-stat{background:var(--cb);border-radius:var(--r);padding:16px 18px;border:1.5px solid var(--br);text-align:center}
+.mon-n{font-family:var(--fh);font-size:28px;font-weight:700;line-height:1}
+.mon-l{font-size:11.5px;color:var(--ts);margin-top:4px;font-weight:500}
+
+/* Upload zone */
+.upload-z{border:2px dashed var(--br);border-radius:10px;padding:30px;text-align:center;cursor:pointer;transition:all .2s;background:#FAFAFA}
+.upload-z:hover,.upload-z.drag{border-color:var(--blue-m);background:var(--blue-l)}
+.upload-z svg{width:36px;height:36px;color:var(--ts);margin:0 auto 10px;display:block}
+.upload-z h3{font-family:var(--fh);font-size:14px;font-weight:600;color:var(--td);margin-bottom:5px}
+.upload-z p{font-size:12px;color:var(--ts)}
+
+/* Analysis result */
+.ai-box{background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);border:1.5px solid #BFDBFE;border-radius:10px;padding:14px 16px}
+.ai-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ai-hdr .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+.ai-hdr span{font-family:var(--fh);font-weight:600;font-size:13px;color:var(--blue)}
+.ai-line{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:12.5px;color:var(--td)}
+.ai-line:last-child{border-bottom:none}
+.ai-line svg{width:14px;height:14px;flex-shrink:0}
+
+/* Progress ring */
+.progress-w{display:flex;align-items:center;gap:14px}
+.progress-r{position:relative;width:60px;height:60px;flex-shrink:0}
+.progress-r svg{transform:rotate(-90deg)}
+.progress-r .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:700}
+
+/* Pill tabs */
+.tabs{display:flex;gap:4px;background:var(--pb);border:1.5px solid var(--br);border-radius:9px;padding:3px}
+.tab{padding:5px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--tm);transition:all .15s;font-family:var(--fb)}
+.tab.active{background:var(--blue);color:#fff}
+
+/* Berkas card */
+.bk-card{background:var(--cb);border-radius:var(--r);border:1.5px solid var(--br);padding:18px;box-shadow:var(--sh)}
+.bk-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.bk-name{font-family:var(--fh);font-weight:700;font-size:15px;color:var(--td)}
+.bk-sub{font-size:11.5px;color:var(--ts);margin-top:2px}
+.bk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.bk-f{background:var(--pb);border-radius:8px;padding:10px 12px;border:1px solid var(--br)}
+.bk-fl{font-size:10.5px;color:var(--ts);font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.bk-fv{font-size:13px;font-weight:700;color:var(--td);font-family:var(--fh)}
+.bk-fv small{font-size:11px;font-weight:400;color:var(--tm)}
+
+/* Status indicator */
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.status-pill.pending{background:#FEF3C7;color:#92400E}
+.status-pill.approved{background:var(--green-l);color:var(--green)}
+.status-pill.rejected{background:var(--red-l);color:var(--red)}
+
+/* Top list */
+.top-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--br);cursor:pointer;transition:background .12s}
+.top-item:last-child{border-bottom:none}
+.top-item:hover{background:var(--pb)}
+.top-rank{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:11px;flex-shrink:0}
+.top-rank.g1{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff}
+.top-rank.g2{background:#E2E8F0;color:var(--tm)}
+.top-rank.g3{background:#FEF3C7;color:#92400E}
+
+/* Reko interactive */
+.rk-i{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:9px;border:1.5px solid var(--br);cursor:pointer;transition:all .18s;background:var(--cb)}
+.rk-i:hover{border-color:var(--blue-m);background:var(--blue-l);box-shadow:var(--sm)}
+.rk-num{width:22px;height:22px;border-radius:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;font-family:var(--fh);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.rk-ct{font-size:12.5px;color:var(--td);line-height:1.45}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--br);border-radius:99px}
+
+/* Syariah tag */
+.sy-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:18px;background:linear-gradient(90deg,#059669,#0891B2);color:#fff;letter-spacing:.3px}
+
+/* Period selector */
+.period{display:flex;gap:3px;background:var(--cb);border:1.5px solid var(--br);border-radius:8px;padding:3px}
+.pb{padding:3px 10px;border-radius:5px;font-size:11.5px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--tm);font-family:var(--fb)}
+.pb.active{background:var(--blue);color:#fff}
+
+/* Photo area (business) */
+.biz-photo{height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:14px;position:relative;overflow:hidden}
+.biz-photo .overlay{position:absolute;inset:0;background:rgba(0,0,0,.08)}
+
+/* Responsive helpers */
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+</style>
+</head>
+<body>
+
+<!-- ════ SIDEBAR ════ -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="logo-w">
+      <div class="logo-ic">FS</div>
+      <div>
+        <div class="logo-t">FinSyariah</div>
+        <div class="logo-s">System v2.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="nav-lbl">Pegawai</div>
+    <button class="nav-i active" onclick="nav('dashboard')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard <span class="nav-badge">3</span>
+    </button>
+    <button class="nav-i" onclick="nav('nasabah')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Nasabah
+    </button>
+    <button class="nav-i" onclick="nav('monitoring')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Monitoring <span class="nav-badge" id="mon-badge">3</span>
+    </button>
+    <button class="nav-i" onclick="nav('analisis')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analisis
+    </button>
+    <button class="nav-i" onclick="nav('berkas')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+      Berkas Masuk <span class="nav-badge" id="bk-badge" style="display:none">!</span>
+    </button>
+    <div class="nav-lbl">Nasabah</div>
+    <button class="nav-i" onclick="nav('portal')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Portal Pembiayaan
+    </button>
+    <button class="nav-i" onclick="nav('laporan')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Laporan Transaksi
+    </button>
+    <div class="nav-lbl">Bantuan</div>
+    <button class="nav-i" onclick="nav('cs')">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      SyariBot AI ✦
+    </button>
+  </div>
+  <div class="sb-foot" onclick="toggleProfile()">
+    <div class="sb-user">
+      <div class="av">AN</div>
+      <div style="flex:1;min-width:0">
+        <div class="u-name">Andi Nugraha</div>
+        <div class="u-role">Analis Keuangan</div>
+      </div>
+      <svg width="12" height="12" fill="none" stroke="rgba(255,255,255,.4)" viewBox="0 0 24 24" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </div>
+    <div class="profile-dd" id="profileDd">
+      <div class="dd-head">
+        <div class="dd-name">Andi Nugraha, S.E.</div>
+        <div class="dd-role">Analis Keuangan — Level 3</div>
+        <div class="dd-loc">
+          <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          KC Surabaya Gubeng
+        </div>
+      </div>
+      <div class="dd-item" onclick="event.stopPropagation()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Lihat Profil
+      </div>
+      <div class="dd-item" onclick="event.stopPropagation()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        Pengaturan
+      </div>
+      <div class="dd-sep"></div>
+      <div class="dd-item red" onclick="event.stopPropagation()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Keluar
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ MAIN ════ -->
+<div class="main">
+  <header class="hdr">
+    <div class="hdr-title">FinSyariah System</div>
+    <div class="hdr-div"></div>
+    <div class="bc" id="breadcrumb">Dashboard</div>
+    <div class="search-w">
+      <div class="search-inp">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchIn" placeholder="Cari nasabah, usaha, ID pembiayaan..." oninput="searchHandler(this.value)" onblur="setTimeout(()=>closeSDD(),200)">
+      </div>
+      <div class="search-dd" id="searchDD"></div>
+    </div>
+    <div class="hdr-acts">
+      <div class="date-t">Min, 22 Mar 2026</div>
+      <div class="ic-btn" onclick="toggleNotif()" title="Notifikasi">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="notif-badge">4</span>
+      </div>
+      <!-- Notification Panel -->
+      <div class="notif-panel" id="notifPanel">
+        <div class="np-head">
+          <div class="np-title">🔔 Notifikasi</div>
+          <button class="np-clear" onclick="document.getElementById('notifPanel').classList.remove('open')">Tutup</button>
+        </div>
+        <div class="np-item">
+          <div class="np-dot blue"></div>
+          <div>
+            <div class="np-text"><strong>Selamat datang, Andi!</strong> Segera lakukan monitoring nasabah hari ini. Terdapat 3 nasabah yang memerlukan perhatian.</div>
+            <div class="np-time">Baru saja</div>
+          </div>
+        </div>
+        <div class="np-item">
+          <div class="np-dot red"></div>
+          <div>
+            <div class="np-text"><strong>⚠️ Alert Risiko Tinggi</strong> — Warung Barokah: selisih data QRIS vs laporan mencapai 62%. Verifikasi lapangan diperlukan.</div>
+            <div class="np-time">10 menit lalu</div>
+          </div>
+        </div>
+        <div class="np-item">
+          <div class="np-dot orange"></div>
+          <div>
+            <div class="np-text"><strong>3 nasabah</strong> masuk kategori Waspada bulan ini. Omzet rata-rata turun 18% dibanding bulan lalu.</div>
+            <div class="np-time">1 jam lalu</div>
+          </div>
+        </div>
+        <div class="np-item">
+          <div class="np-dot orange"></div>
+          <div>
+            <div class="np-text"><strong>Transaksi QRIS Pending</strong> — 1 transaksi dari Toko Sembako Berkah (Rp 850.000) menunggu konfirmasi sistem.</div>
+            <div class="np-time">2 jam lalu</div>
+          </div>
+        </div>
+        <div class="np-item">
+          <div class="np-dot green"></div>
+          <div>
+            <div class="np-text"><strong>Berkas baru masuk</strong> — 1 pengajuan pembiayaan baru menunggu review Anda.</div>
+            <div class="np-time">Hari ini</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════ CONTENT ════ -->
+  <div class="content">
+
+    <!-- ── PAGE: DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="pg-hdr">
+        <div>
+          <div class="pg-t">Ringkasan Portofolio</div>
+          <div class="pg-s">Cross-validated · Diperbarui otomatis setiap 6 jam</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sy-tag">✦ Syariah Compliant</span>
+          <div class="period">
+            <button class="pb">7H</button><button class="pb active">30H</button><button class="pb">3B</button>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-g">
+        <div class="kpi b" style="animation-delay:.05s">
+          <div class="kpi-top"><div class="kpi-icon b"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><span class="kpi-st b">Aktif</span></div>
+          <div class="kpi-v">128 <small>UMKM</small></div><div class="kpi-l">Nasabah Aktif</div>
+        </div>
+        <div class="kpi g" style="animation-delay:.1s">
+          <div class="kpi-top"><div class="kpi-icon g"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span class="kpi-st g">↑ +12%</span></div>
+          <div class="kpi-v"><small>Rp</small>520<small>jt</small></div><div class="kpi-l">Total Pembiayaan Aktif</div>
+        </div>
+        <div class="kpi o" style="animation-delay:.15s">
+          <div class="kpi-top"><div class="kpi-icon o"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span class="kpi-st g">Stabil</span></div>
+          <div class="kpi-v">78<small>/100</small></div><div class="kpi-l">Rata-rata Skor Usaha</div>
+        </div>
+        <div class="kpi r" style="animation-delay:.2s">
+          <div class="kpi-top"><div class="kpi-icon r"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="kpi-st o">Perlu Validasi</span></div>
+          <div class="kpi-v">65<small>/100</small></div><div class="kpi-l">Rata-rata Skor Kepercayaan</div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="c-hdr"><div class="c-t"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Tren Omzet (30 Hari)</div><span style="font-size:11px;color:var(--ts);font-family:var(--fm)">Rp Juta</span></div><div class="chart-w"><canvas id="c-line" height="130"></canvas></div></div>
+        <div class="card"><div class="c-hdr"><div class="c-t"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="5" width="4" height="16" rx="1"/></svg>Aktivitas Transaksi QRIS</div><span style="font-size:11px;color:var(--ts);font-family:var(--fm)">QRIS vs Laporan</span></div><div class="chart-w"><canvas id="c-bar" height="130"></canvas></div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="c-hdr"><div class="c-t" style="color:var(--red)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Alert Monitoring</div><span style="font-size:10px;background:var(--red-l);color:var(--red);padding:2px 8px;border-radius:9px;font-weight:700;font-family:var(--fm)">3 AKTIF</span></div>
+          <div class="al-item" onclick="nav('monitoring')"><div class="al-dot r pulse"></div><div class="al-body"><div class="al-n">Warung Barokah</div><div class="al-d">Data tidak konsisten — selisih 62% QRIS vs laporan</div></div><div class="al-t">09:14</div></div>
+          <div class="al-item" onclick="nav('monitoring')"><div class="al-dot o"></div><div class="al-body"><div class="al-n">Toko Sembako Berkah</div><div class="al-d">Omzet menurun 35% dalam 2 minggu</div></div><div class="al-t">07:30</div></div>
+          <div class="al-item" onclick="nav('monitoring')"><div class="al-dot r pulse"></div><div class="al-body"><div class="al-n">UMKM Roti Amanah</div><div class="al-d">Tidak ada transaksi QRIS selama 5 hari</div></div><div class="al-t">Kemarin</div></div>
+        </div>
+        <div class="card">
+          <div class="c-hdr"><div class="c-t"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Daftar Nasabah</div><button class="btn sm pri" onclick="nav('nasabah')">Lihat Semua →</button></div>
+          <div class="tbl-w"><table><thead><tr><th>Usaha</th><th>Skor Usaha</th><th>Skor Data</th><th>Status</th></tr></thead><tbody id="dash-tbl"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGE: NASABAH ── -->
+    <div class="page" id="page-nasabah">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Manajemen Nasabah</div><div class="pg-s">128 nasabah aktif · Cross-validation aktif</div></div>
+        <button class="btn pri" onclick="showAddNasabah()">+ Tambah Nasabah</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="flex:1;max-width:320px;display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--br);border-radius:8px;padding:0 10px;height:34px">
+          <svg width="13" height="13" fill="none" stroke="var(--ts)" viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="nasabahSearch" placeholder="Cari nama usaha..." style="border:none;background:none;outline:none;font-size:12.5px;flex:1" oninput="filterNasabah()">
+        </div>
+        <div class="tabs" id="statusTabs">
+          <button class="tab active" onclick="filterTab(this,'all')">Semua</button>
+          <button class="tab" onclick="filterTab(this,'aman')">✓ Aman</button>
+          <button class="tab" onclick="filterTab(this,'waspada')">⚠ Waspada</button>
+          <button class="tab" onclick="filterTab(this,'risiko')">✕ Risiko</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-w"><table><thead><tr><th>Nama Usaha</th><th>Jenis Usaha</th><th>Skor Usaha</th><th>Skor Data</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="n-tbl"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE: MONITORING ── -->
+    <div class="page" id="page-monitoring">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Monitoring Alert</div><div class="pg-s">Deteksi anomali otomatis · Rule-based cross-validation</div></div>
+        <span class="sy-tag">Scan terakhir: 09:14 WIB</span>
+      </div>
+      <div class="g3">
+        <div class="mon-stat card"><div class="mon-n" style="color:var(--red)">3</div><div class="mon-l">Total Alert Aktif</div></div>
+        <div class="mon-stat card"><div class="mon-n" style="color:var(--red)">2</div><div class="mon-l">Risiko Tinggi</div></div>
+        <div class="mon-stat card"><div class="mon-n" style="color:var(--orange)">1</div><div class="mon-l">Waspada</div></div>
+      </div>
+      <div class="card">
+        <div class="c-hdr"><div class="c-t" style="color:var(--red)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Daftar Usaha Alert</div></div>
+        <div id="mon-list"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE: ANALISIS ── -->
+    <div class="page" id="page-analisis">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Analisis & Insight</div><div class="pg-s">Insight otomatis berbasis data cross-validation</div></div>
+        <div class="period"><button class="pb">7H</button><button class="pb active">30H</button><button class="pb">3B</button></div>
+      </div>
+      <div class="g3" id="ins-grid"></div>
+      <div class="g2">
+        <div class="card"><div class="c-hdr"><div class="c-t">📈 Perkembangan Omzet (6 Bulan)</div></div><div class="chart-w"><canvas id="a-line" height="160"></canvas></div></div>
+        <div class="card"><div class="c-hdr"><div class="c-t">📊 Aktivitas Transaksi per Nasabah</div></div><div class="chart-w"><canvas id="a-bar" height="160"></canvas></div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="c-hdr"><div class="c-t" style="color:var(--red)">🔴 Top Risiko Nasabah</div><button class="btn sm" onclick="nav('monitoring')">Lihat Detail →</button></div>
+          <div id="top-risk"></div>
+        </div>
+        <div class="card">
+          <div class="c-hdr"><div class="c-t" style="color:var(--green)">🏆 Top Nasabah Markotop</div></div>
+          <div id="top-best"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-hdr"><div class="c-t">💡 Rekomendasi Interaktif</div><span style="font-size:11px;color:var(--ts)">Klik untuk detail tindakan</span></div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:8px" id="reko-list"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE: BERKAS MASUK ── -->
+    <div class="page" id="page-berkas">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Berkas Pengajuan Masuk</div><div class="pg-s">Review dan analisis pengajuan pembiayaan syariah</div></div>
+        <button class="btn pri" onclick="refreshBerkas()">↻ Refresh</button>
+      </div>
+      <div id="berkas-content"></div>
+    </div>
+
+    <!-- ── PAGE: PORTAL NASABAH ── -->
+    <div class="page" id="page-portal">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Portal Pengajuan Pembiayaan</div><div class="pg-s">Ajukan pembiayaan syariah untuk usaha Anda</div></div>
+        <span class="sy-tag">✦ Bebas Riba — Berbasis Bagi Hasil</span>
+      </div>
+      <div id="portal-content"></div>
+    </div>
+
+    <!-- ── PAGE: LAPORAN TRANSAKSI ── -->
+    <div class="page" id="page-laporan">
+      <div class="pg-hdr">
+        <div><div class="pg-t">Laporan Bukti Transaksi</div><div class="pg-s">Upload bukti transaksi — otomatis diverifikasi oleh sistem AI</div></div>
+        <span class="sy-tag">✦ AI-Verified</span>
+      </div>
+      <div id="laporan-content"></div>
+    </div>
+
+    <!-- ── PAGE: CS AI / SYARIBOT ── -->
+    <div class="page" id="page-cs">
+      <div class="pg-hdr">
+        <div>
+          <div class="pg-t" style="display:flex;align-items:center;gap:10px">
+            <span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0057B8,#06B6D4);display:inline-flex;align-items:center;justify-content:center;font-size:18px">🤖</span>
+            SyariBot AI
+          </div>
+          <div class="pg-s">Asisten virtual FinSyariah · Tanyakan apapun tentang pembiayaan syariah</div>
+        </div>
+        <span style="font-size:10px;background:var(--green-l);color:var(--green);padding:3px 10px;border-radius:9px;font-weight:600">● Online</span>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:500px">
+        <div id="chat-msgs" class="chat-msgs">
+          <div class="msg-b">
+            <div class="msg-av bot">S</div>
+            <div class="bubble bot">Assalamu'alaikum! Saya <strong>SyariBot</strong> — asisten AI FinSyariah. 😊<br><br>Saya siap membantu Anda memahami:<br>• Produk pembiayaan syariah (Mudharabah, Murabahah, Ijarah)<br>• Cara pengajuan &amp; persyaratan<br>• Sistem bagi hasil fleksibel<br>• Ketentuan dan prinsip syariah<br><br>Ada yang bisa saya bantu hari ini?</div>
+          </div>
+        </div>
+        <div class="chat-inp">
+          <input type="text" id="chat-in" placeholder="Ketik pertanyaan Anda..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">Kirim →</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════ MODAL: NASABAH MINI DETAIL ════ -->
+<div class="ov" id="ov-mini" onclick="closeOv('ov-mini',event)">
+  <div class="modal sm" id="modal-mini">
+    <div class="m-hdr">
+      <div><div class="m-title" id="mini-title">Detail Nasabah</div><div class="m-sub" id="mini-sub">Ringkasan profil</div></div>
+      <button class="x-btn" onclick="closeOvD('ov-mini')"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="m-body" id="mini-body"></div>
+    <div style="padding:0 22px 18px;display:flex;gap:8px">
+      <button class="btn" onclick="closeOvD('ov-mini')">Tutup</button>
+      <button class="btn pri" id="mini-full-btn">Lihat Analisis Lengkap →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MODAL: FULL ANALISIS ════ -->
+<div class="ov" id="ov-full" onclick="closeOv('ov-full',event)">
+  <div class="modal lg" id="modal-full">
+    <div class="m-hdr">
+      <div><div class="m-title" id="full-title">Analisis Lengkap</div><div class="m-sub" id="full-sub">Detail usaha & cross-validation</div></div>
+      <button class="x-btn" onclick="closeOvD('ov-full')"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="m-body" id="full-body"></div>
+  </div>
+</div>
+
+<!-- ════ MODAL: INSIGHT DETAIL ════ -->
+<div class="ov" id="ov-ins" onclick="closeOv('ov-ins',event)">
+  <div class="modal sm" id="modal-ins">
+    <div class="m-hdr">
+      <div><div class="m-title" id="ins-title">Detail Insight</div></div>
+      <button class="x-btn" onclick="closeOvD('ov-ins')"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="m-body" id="ins-body"></div>
+  </div>
+</div>
+
+<!-- ════ MODAL: SUCCESS/REJECT ════ -->
+<div class="ov" id="ov-result" onclick="closeOv('ov-result',event)">
+  <div class="modal sm" id="modal-result">
+    <div class="m-body" id="result-body" style="text-align:center;padding:32px 24px"></div>
+  </div>
+</div>
+
+<script>
+// ════ DATA ════
+const nasabahData = [
+  { id:1, nama:'Toko Roti Amanah', jenis:'Kuliner / Roti & Kue', lokasi:'Gubeng, Surabaya', lama:'3 Tahun 2 Bulan', icon:'🍞', bg:'#FEF3C7', skorU:82, skorK:90, pembiayaan:'Rp 12.000.000', skema:'Mudharabah', status:'aman',
+    anomali:[{t:'i',txt:'Data QRIS dan laporan manual konsisten — selisih hanya 4%.Pola transaksi stabil: aktif setiap hari pukul 06.00–20.00.'},{t:'i',txt:'Tidak ditemukan anomali signifikan dalam 30 hari terakhir.'}],
+    reko:'Nasabah dalam kondisi sehat. Pembiayaan dapat dilanjutkan. Nisbah bagi hasil dapat dipertimbangkan untuk ditingkatkan di periode berikutnya.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:92,c:'#059669'},{l:'Regularitas Transaksi',v:88,c:'#059669'},{l:'Sinkronisasi Data Historis',v:90,c:'#059669'}],
+    photoGrad:'linear-gradient(135deg,#FEF3C7,#FDE68A)',omzet:[32,35,38,40,36,42,45,44,48,50,47,52]
+  },
+  { id:2, nama:'Warung Sejahtera', jenis:'Sembako / Kelontong', lokasi:'Kenjeran, Surabaya', lama:'1 Tahun 8 Bulan', icon:'🛒', bg:'#D1FAE5', skorU:58, skorK:55, pembiayaan:'Rp 8.500.000', skema:'Murabahah', status:'waspada',
+    anomali:[{t:'w',txt:'Omzet turun 22% dibanding bulan lalu berdasarkan data QRIS.'},{t:'w',txt:'Laporan manual menunjukkan angka 15% lebih tinggi dari QRIS.'}],
+    reko:'Disarankan pengecekan lapangan dalam 7 hari ke depan. Hubungi nasabah untuk klarifikasi perbedaan data sebelum periode bagi hasil berikutnya.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:55,c:'#D97706'},{l:'Regularitas Transaksi',v:60,c:'#D97706'},{l:'Sinkronisasi Data Historis',v:50,c:'#DC2626'}],
+    photoGrad:'linear-gradient(135deg,#D1FAE5,#A7F3D0)',omzet:[28,30,25,22,20,24,22,18,20,19,16,17]
+  },
+  { id:3, nama:'Kedai Maju Jaya', jenis:'Minuman / Kopi & Teh', lokasi:'Rungkut, Surabaya', lama:'8 Bulan', icon:'☕', bg:'#FEE2E2', skorU:45, skorK:40, pembiayaan:'Rp 6.000.000', skema:'Mudharabah', status:'risiko',
+    anomali:[{t:'e',txt:'Selisih QRIS vs laporan mencapai 62% — indikasi potensi manipulasi data.'},{t:'e',txt:'Tidak ada transaksi QRIS selama 5 hari berturut-turut (15–19 Maret).'},{t:'w',txt:'Foto usaha terakhir diunggah 3 minggu lalu, tidak sesuai jadwal laporan.'}],
+    reko:'PERLU VERIFIKASI LAPANGAN SEGERA. Anomali data bersifat multi-sumber. Pertimbangkan penangguhan sementara hingga data terverifikasi.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:38,c:'#DC2626'},{l:'Regularitas Transaksi',v:30,c:'#DC2626'},{l:'Sinkronisasi Data Historis',v:52,c:'#D97706'}],
+    photoGrad:'linear-gradient(135deg,#FEE2E2,#FECACA)',omzet:[20,18,22,19,15,12,10,14,8,5,0,0]
+  },
+  { id:4, nama:'Bengkel Motor Jaya', jenis:'Otomotif / Jasa Servis', lokasi:'Lakarsantri, Surabaya', lama:'5 Tahun 4 Bulan', icon:'🔧', bg:'#EFF6FF', skorU:70, skorK:85, pembiayaan:'Rp 18.000.000', skema:'Ijarah', status:'aman',
+    anomali:[{t:'i',txt:'Data historis 5 tahun konsisten, tidak ditemukan anomali signifikan.'},{t:'w',txt:'Sedikit penurunan omzet (8%) — masih dalam batas wajar musiman.'}],
+    reko:'Nasabah terpercaya dengan rekam jejak baik. Pemantauan rutin cukup. Dapat dipertimbangkan peningkatan limit pembiayaan di periode depan.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:88,c:'#059669'},{l:'Regularitas Transaksi',v:82,c:'#059669'},{l:'Sinkronisasi Data Historis',v:85,c:'#059669'}],
+    photoGrad:'linear-gradient(135deg,#DBEAFE,#BFDBFE)',omzet:[55,58,60,62,58,65,68,66,70,68,72,70]
+  },
+  { id:5, nama:'Laundry Bersih Kilat', jenis:'Jasa / Laundry', lokasi:'Wiyung, Surabaya', lama:'2 Tahun 1 Bulan', icon:'🧺', bg:'#F3E8FF', skorU:74, skorK:72, pembiayaan:'Rp 9.500.000', skema:'Murabahah', status:'aman',
+    anomali:[{t:'i',txt:'Transaksi QRIS aktif dan konsisten setiap hari.'},{t:'w',txt:'Laporan manual terlambat 2 hari dari jadwal — perlu diingatkan.'}],
+    reko:'Kondisi usaha stabil. Ingatkan nasabah untuk ketepatan laporan agar skor kepercayaan meningkat. Bagi hasil berjalan normal.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:75,c:'#059669'},{l:'Regularitas Transaksi',v:78,c:'#059669'},{l:'Sinkronisasi Data Historis',v:63,c:'#D97706'}],
+    photoGrad:'linear-gradient(135deg,#EDE9FE,#DDD6FE)',omzet:[30,32,34,33,36,38,35,40,38,42,40,44]
+  },
+  { id:6, nama:'Warung Barokah', jenis:'Makanan / Warung Nasi', lokasi:'Semampir, Surabaya', lama:'11 Bulan', icon:'🍛', bg:'#FEE2E2', skorU:50, skorK:35, pembiayaan:'Rp 5.000.000', skema:'Mudharabah', status:'risiko',
+    anomali:[{t:'e',txt:'QRIS mencatat Rp 3jt, laporan manual Rp 8jt — selisih 167%. Indikasi sangat kuat.'},{t:'e',txt:'Pola transaksi tidak wajar: 1 transaksi besar menggantikan banyak transaksi kecil.'},{t:'w',txt:'Nasabah baru (<1 tahun), data historis terbatas untuk analisis pola.'}],
+    reko:'RISIKO TINGGI. Data sangat tidak konsisten lintas sumber. Wajib verifikasi lapangan & klarifikasi langsung sebelum pencairan berikutnya.',
+    trust:[{l:'Konsistensi QRIS vs Laporan',v:28,c:'#DC2626'},{l:'Regularitas Transaksi',v:35,c:'#DC2626'},{l:'Sinkronisasi Data Historis',v:42,c:'#DC2626'}],
+    photoGrad:'linear-gradient(135deg,#FEF9C3,#FDE68A)',omzet:[15,18,20,22,18,15,12,10,14,8,6,4]
+  }
+];
+
+const monitoringAlerts = [
+  {nama:'Warung Barokah',jenis:'Makanan / Warung Nasi',level:'risiko',masalah:['Selisih data QRIS vs laporan 167%','Pola transaksi rekayasa terdeteksi','Foto usaha tidak diperbarui 3 minggu'],tindakan:['Verifikasi lapangan segera','Klarifikasi nasabah','Pertimbangkan penangguhan pembiayaan'],icon:'🍛'},
+  {nama:'Kedai Maju Jaya',jenis:'Minuman / Kopi',level:'risiko',masalah:['Tidak ada transaksi QRIS 5 hari berturut','Skor kepercayaan data: 40/100','Penurunan omzet 70% dalam sebulan'],tindakan:['Hubungi nasabah via telepon','Kunjungan lapangan dalam 3 hari','Review ulang nisbah bagi hasil'],icon:'☕'},
+  {nama:'Warung Sejahtera',jenis:'Sembako / Kelontong',level:'waspada',masalah:['Omzet menurun 35% dalam 2 minggu','Laporan manual lebih tinggi 15% dari QRIS'],tindakan:['Monitoring ketat selama 2 minggu','Reminder laporan tepat waktu'],icon:'🛒'}
+];
+
+const insights = [
+  {ic:'📉',bg:'#FEF2F2',tbg:'var(--red-l)',tc:'var(--red)',tag:'PERLU AKSI',t:'Penurunan Transaksi QRIS',d:'4 dari 6 nasabah mengalami penurunan transaksi QRIS dalam 7 hari terakhir. Rata-rata turun 18%.',detail:'Nasabah: Warung Barokah (−62%), Kedai Maju Jaya (−55%), Warung Sejahtera (−22%), Laundry Bersih Kilat (−8%). Pola ini mengindikasikan kemungkinan penggunaan metode pembayaran non-digital atau manipulasi laporan.'},
+  {ic:'⚠️',bg:'#FFFBEB',tbg:'var(--orange-l)',tc:'var(--orange)',tag:'INVESTIGASI',t:'2 Nasabah Risiko Tinggi',d:'Warung Barokah & Kedai Maju Jaya berpotensi risiko pembiayaan tinggi. Investigasi mendalam diperlukan.',detail:'Kedua nasabah menunjukkan pola anomali multi-sumber: selisih QRIS vs laporan, ketidakaktifan transaksi, dan pola mencurigakan. Rekomendasi: lakukan verifikasi lapangan segera dan tinjau ulang kontrak pembiayaan.'},
+  {ic:'✅',bg:'#F0FDF4',tbg:'var(--green-l)',tc:'var(--green)',tag:'POSITIF',t:'3 Nasabah Performa Baik',d:'Toko Roti Amanah, Bengkel Motor Jaya, & Laundry Bersih Kilat menunjukkan pertumbuhan stabil.',detail:'Ketiga nasabah ini memiliki skor kepercayaan >70 dan konsistensi data yang baik. Dapat dipertimbangkan peningkatan limit pembiayaan atau penawaran produk syariah tambahan.'},
+  {ic:'📊',bg:'#EFF6FF',tbg:'var(--blue-l)',tc:'var(--blue)',tag:'INFO',t:'Rata-rata Bagi Hasil Periode Ini',d:'Berdasarkan data omzet terverifikasi, nisbah rata-rata bulan ini: 62% Bank : 38% Nasabah.',detail:'Perhitungan nisbah bagi hasil menggunakan data QRIS terverifikasi sebagai basis utama. Nasabah dengan skor kepercayaan tinggi mendapat nisbah lebih menguntungkan sebagai insentif transparansi data.'}
+];
+
+const rekos = [
+  {t:'Tingkatkan monitoring lapangan untuk nasabah dengan skor kepercayaan < 50',a:'Jadwalkan kunjungan fisik ke Warung Barokah dan Kedai Maju Jaya dalam 3 hari ke depan. Dokumentasikan kondisi usaha secara langsung.'},
+  {t:'Edukasi penggunaan QRIS kepada nasabah untuk meningkatkan transaksi digital yang terverifikasi',a:'Adakan sesi edukasi QRIS untuk nasabah baru. Tawarkan insentif: nasabah yang aktif QRIS mendapat review nisbah bagi hasil lebih cepat.'},
+  {t:'Lakukan verifikasi lapangan untuk nasabah dengan penurunan omzet signifikan (>20%)',a:'Prioritaskan Warung Sejahtera dan Kedai Maju Jaya. Gunakan formulir verifikasi standar FinSyariah untuk mendokumentasikan kondisi aktual.'},
+  {t:'Review nisbah bagi hasil secara fleksibel berdasarkan performa omzet terverifikasi',a:'Terapkan sistem review nisbah otomatis setiap 3 bulan menggunakan data QRIS. Nasabah dengan omzet turun >30% mendapat relaksasi nisbah sementara.'}
+];
+
+const SK = 'fs_submissions';
+let currentFilter = 'all';
+
+// ════ ROUTER ════
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-i').forEach(n => n.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+  const navBtn = document.querySelector(`.nav-i[onclick*="'${page}'"]`);
+  if (navBtn) navBtn.classList.add('active');
+  const bc = {dashboard:'Dashboard',nasabah:'Nasabah',monitoring:'Monitoring',analisis:'Analisis',berkas:'Berkas Masuk',portal:'Portal Pembiayaan',laporan:'Laporan Transaksi',cs:'SyariBot AI'};
+  document.getElementById('breadcrumb').textContent = bc[page] || page;
+  window.location.hash = page;
+  if (page === 'dashboard') { setTimeout(() => { drawLineChart('c-line', getDashLine()); drawBarChart('c-bar', getDashBar()); }, 50); }
+  if (page === 'analisis') { setTimeout(initAnalisis, 50); }
+  if (page === 'nasabah') { renderNasabahTable(); }
+  if (page === 'monitoring') { renderMonitoring(); }
+  if (page === 'berkas') { renderBerkas(); }
+  if (page === 'portal') { renderPortal(); }
+  if (page === 'laporan') { renderLaporan(); }
+}
+
+// ════ NOTIFICATION & PROFILE ════
+function toggleNotif() {
+  const p = document.getElementById('notifPanel');
+  p.classList.toggle('open');
+  document.getElementById('profileDd').classList.remove('open');
+}
+function toggleProfile() {
+  const d = document.getElementById('profileDd');
+  d.classList.toggle('open');
+  document.getElementById('notifPanel').classList.remove('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.sb-foot') && !e.target.closest('.profile-dd')) document.getElementById('profileDd').classList.remove('open');
+  if (!e.target.closest('.ic-btn') && !e.target.closest('.notif-panel')) document.getElementById('notifPanel').classList.remove('open');
+  if (!e.target.closest('.search-w')) closeSDD();
+});
+
+// ════ SEARCH ════
+function searchHandler(q) {
+  const dd = document.getElementById('searchDD');
+  if (!q.trim()) { dd.classList.remove('open'); dd.innerHTML = ''; return; }
+  const res = nasabahData.filter(n => n.nama.toLowerCase().includes(q.toLowerCase()) || n.jenis.toLowerCase().includes(q.toLowerCase()));
+  if (!res.length) { dd.innerHTML = '<div style="padding:12px 14px;font-size:12.5px;color:var(--ts)">Tidak ada hasil untuk "' + q + '"</div>'; dd.classList.add('open'); return; }
+  const stMap = {aman:'✓ Aman',waspada:'⚠ Waspada',risiko:'✕ Risiko'};
+  const stCol = {aman:'var(--green)',waspada:'var(--orange)',risiko:'var(--red)'};
+  const stBg  = {aman:'var(--green-l)',waspada:'var(--orange-l)',risiko:'var(--red-l)'};
+  dd.innerHTML = res.map(n => `
+    <div class="s-item" onclick="nav('nasabah');setTimeout(()=>showMini(${n.id}),200)">
+      <div class="s-ic" style="background:${n.bg}">${n.icon}</div>
+      <div class="s-info"><div class="s-name">${n.nama}</div><div class="s-sub">${n.jenis} · ${n.lokasi}</div></div>
+      <span class="s-badge" style="background:${stBg[n.status]};color:${stCol[n.status]}">${stMap[n.status]}</span>
+    </div>`).join('');
+  dd.classList.add('open');
+}
+function closeSDD() { document.getElementById('searchDD').classList.remove('open'); }
+
+// ════ DASHBOARD ════
+function getDashLine() {
+  return [42,38,45,50,46,55,52,58,54,62,60,65,58,70,66,72,68,74,71,78,75,80,72,76,74,82,79,85,82,88];
+}
+function getDashBar() {
+  return { labels:['S','M','S','R','K','J','S','M','S','R','K','J','S','M'], a:[28,35,42,38,50,55,30,40,45,35,52,58,32,47], b:[32,30,45,40,48,52,28,38,42,38,50,55,30,45] };
+}
+function renderDashTable() {
+  const tb = document.getElementById('dash-tbl');
+  if (!tb) return;
+  tb.innerHTML = nasabahData.slice(0,5).map(n => {
+    const uc = n.skorU >= 70 ? '#059669' : n.skorU >= 55 ? '#D97706' : '#DC2626';
+    const kc = n.skorK >= 70 ? '#059669' : n.skorK >= 55 ? '#D97706' : '#DC2626';
+    const sl = {aman:'Aman',waspada:'Waspada',risiko:'Risiko Tinggi'}[n.status];
+    return `<tr onclick="showMini(${n.id})">
+      <td><div class="biz-i"><div class="biz-ic" style="background:${n.bg}">${n.icon}</div><div class="biz-n">${n.nama}</div></div></td>
+      <td><div class="sbar-w"><div class="sbar-v" style="color:${uc}">${n.skorU}</div><div class="sbar"><div class="sbar-f" style="width:${n.skorU}%;background:${uc}"></div></div></div></td>
+      <td><div class="sbar-w"><div class="sbar-v" style="color:${kc}">${n.skorK}</div><div class="sbar"><div class="sbar-f" style="width:${n.skorK}%;background:${kc}"></div></div></div></td>
+      <td><span class="sb ${n.status}"><span class="d"></span>${sl}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ════ NASABAH PAGE ════
+function renderNasabahTable() {
+  const q = (document.getElementById('nasabahSearch')||{}).value || '';
+  let data = nasabahData.filter(n => {
+    const matchQ = n.nama.toLowerCase().includes(q.toLowerCase()) || n.jenis.toLowerCase().includes(q.toLowerCase());
+    const matchS = currentFilter === 'all' || n.status === currentFilter;
+    return matchQ && matchS;
+  });
+  const tb = document.getElementById('n-tbl');
+  if (!tb) return;
+  tb.innerHTML = data.map(n => {
+    const uc = n.skorU >= 70 ? '#059669' : n.skorU >= 55 ? '#D97706' : '#DC2626';
+    const kc = n.skorK >= 70 ? '#059669' : n.skorK >= 55 ? '#D97706' : '#DC2626';
+    const sl = {aman:'Aman',waspada:'Waspada',risiko:'Risiko Tinggi'}[n.status];
+    return `<tr>
+      <td><div class="biz-i"><div class="biz-ic" style="background:${n.bg}">${n.icon}</div><div><div class="biz-n">${n.nama}</div><div class="biz-t">${n.lokasi}</div></div></div></td>
+      <td>${n.jenis}</td>
+      <td><div class="sbar-w"><div class="sbar-v" style="color:${uc}">${n.skorU}</div><div class="sbar"><div class="sbar-f" style="width:${n.skorU}%;background:${uc}"></div></div></div></td>
+      <td><div class="sbar-w"><div class="sbar-v" style="color:${kc}">${n.skorK}</div><div class="sbar"><div class="sbar-f" style="width:${n.skorK}%;background:${kc}"></div></div></div></td>
+      <td><span class="sb ${n.status}"><span class="d"></span>${sl}</span></td>
+      <td><button class="btn sm" onclick="showMini(${n.id})">Lihat Detail</button></td>
+    </tr>`;
+  }).join('');
+}
+function filterNasabah() { renderNasabahTable(); }
+function filterTab(el, f) {
+  document.querySelectorAll('#statusTabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = f;
+  renderNasabahTable();
+}
+
+// ════ MODALS ════
+function showMini(id) {
+  const n = nasabahData.find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('mini-title').textContent = n.nama;
+  document.getElementById('mini-sub').textContent = n.jenis + ' · ' + n.lokasi;
+  const sl = {aman:'Aman',waspada:'Waspada',risiko:'Risiko Tinggi'}[n.status];
+  document.getElementById('mini-body').innerHTML = `
+    <div class="g2" style="gap:10px">
+      <div class="dc"><div class="dc-t">Profil</div>
+        <div class="dc-row"><span class="dc-k">Jenis</span><span class="dc-v">${n.jenis}</span></div>
+        <div class="dc-row"><span class="dc-k">Skema</span><span class="dc-v">${n.skema}</span></div>
+        <div class="dc-row"><span class="dc-k">Pembiayaan</span><span class="dc-v">${n.pembiayaan}</span></div>
+      </div>
+      <div class="dc"><div class="dc-t">Skor</div>
+        <div class="dc-row"><span class="dc-k">Skor Usaha</span><span class="dc-v" style="font-size:18px;font-family:var(--fh)">${n.skorU}</span></div>
+        <div class="dc-row"><span class="dc-k">Skor Data</span><span class="dc-v" style="font-size:18px;font-family:var(--fh)">${n.skorK}</span></div>
+        <div class="dc-row"><span class="dc-k">Status</span><span class="sb ${n.status}"><span class="d"></span>${sl}</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Analisis Singkat</div>
+      <div style="font-size:12.5px;color:var(--td);line-height:1.55;background:var(--pb);padding:10px 12px;border-radius:8px;border:1px solid var(--br)">
+        Terdapat <strong>${n.anomali.filter(a=>a.t==='e').length} indikator kritis</strong> dan <strong>${n.anomali.filter(a=>a.t==='w').length} peringatan</strong> yang perlu diperhatikan.<br>
+        <span style="color:var(--ts);font-size:11.5px">Rekomendasi: ${n.reko.substring(0,80)}...</span>
+      </div>
+    </div>`;
+  document.getElementById('mini-full-btn').onclick = () => { closeOvD('ov-mini'); showFull(id); };
+  openOv('ov-mini');
+}
+
+function showFull(id) {
+  const n = nasabahData.find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('full-title').textContent = n.nama + ' — Analisis Lengkap';
+  document.getElementById('full-sub').textContent = n.jenis + ' · ' + n.lokasi + ' · Lama Usaha: ' + n.lama;
+  const sl = {aman:'Aman',waspada:'Waspada',risiko:'Risiko Tinggi'}[n.status];
+  const uc = n.skorU >= 70 ? '#059669' : n.skorU >= 55 ? '#D97706' : '#DC2626';
+  const kc = n.skorK >= 70 ? '#059669' : n.skorK >= 55 ? '#D97706' : '#DC2626';
+  const trRows = n.trust.map(t => `
+    <div class="tr-row"><div class="tr-l">${t.l}</div>
+      <div class="tr-b"><div class="tr-f" style="width:${t.v}%;background:${t.c}"></div></div>
+      <div class="tr-v" style="color:${t.c}">${t.v}</div></div>`).join('');
+  const anRows = n.anomali.map(a => `
+    <div class="an-i ${a.t}"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      ${a.t==='e'?'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>':a.t==='w'?'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'}
+    </svg><div class="an-t">${a.txt}</div></div>`).join('');
+  document.getElementById('full-body').innerHTML = `
+    <div class="biz-photo" style="background:${n.photoGrad}">
+      <div class="overlay"></div>
+      <div style="position:relative;text-align:center">
+        <div style="font-size:64px">${n.icon}</div>
+        <div style="font-family:var(--fh);font-weight:700;font-size:16px;color:rgba(0,0,0,.7);margin-top:6px">${n.nama}</div>
+        <div style="font-size:12px;color:rgba(0,0,0,.5)">${n.jenis} · ${n.lokasi}</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div style="display:flex;gap:10px">
+        <div class="sc-c u" style="border-color:#BFDBFE;color:${uc}"><span class="n">${n.skorU}</span><span class="l">Usaha</span></div>
+        <div><div style="font-size:13px;font-weight:600;color:var(--td)">Skor Usaha</div><div style="font-size:11.5px;color:var(--ts);margin-top:3px;line-height:1.4">Kondisi bisnis berdasarkan omzet, aktivitas, dan tren pertumbuhan.</div><span class="sb ${n.status}" style="margin-top:6px;display:inline-flex"><span class="d"></span>${sl}</span></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div class="sc-c k" style="color:${kc}"><span class="n">${n.skorK}</span><span class="l">Data</span></div>
+        <div><div style="font-size:13px;font-weight:600;color:var(--td)">Skor Kepercayaan Data</div><div style="font-size:11.5px;color:var(--ts);margin-top:3px;line-height:1.4">Konsistensi & keandalan data lintas sumber (QRIS, laporan, foto).</div></div>
+      </div>
+    </div>
+    <div class="dc"><div class="dc-t">🔒 Breakdown Kepercayaan Data</div>${trRows}
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--br);display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:600;color:var(--tm)">Total Skor Kepercayaan</span><span style="font-family:var(--fm);font-size:20px;font-weight:700;color:${kc}">${n.skorK}</span></div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">📈 Grafik Omzet Usaha (12 Bulan Terakhir)</div>
+      <div style="background:var(--pb);border-radius:9px;padding:12px;border:1px solid var(--br)"><canvas id="full-chart" height="100"></canvas></div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">🔍 Hasil Analisis Cross-Validation</div>
+      <div style="display:flex;flex-direction:column;gap:7px">${anRows}</div>
+    </div>
+    <div class="rk">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div><div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">Rekomendasi Sistem</div><div class="rk-t">${n.reko}</div></div>
+    </div>`;
+  openOv('ov-full');
+  setTimeout(() => {
+    const ctx = document.getElementById('full-chart');
+    if (ctx) drawSmallLine(ctx, n.omzet, uc);
+  }, 80);
+}
+
+// ════ MONITORING ════
+function renderMonitoring() {
+  const el = document.getElementById('mon-list');
+  if (!el) return;
+  el.innerHTML = monitoringAlerts.map((a, i) => {
+    const lc = a.level === 'risiko' ? 'var(--red)' : 'var(--orange)';
+    const lb = a.level === 'risiko' ? 'var(--red-l)' : 'var(--orange-l)';
+    const ll = a.level === 'risiko' ? '🔴 Risiko Tinggi' : '🟡 Waspada';
+    const masalah = a.masalah.map(m => `<div style="display:flex;gap:6px;align-items:flex-start;padding:4px 0;font-size:12px;color:var(--td)"><span style="color:${lc};flex-shrink:0">•</span>${m}</div>`).join('');
+    const tindakan = a.tindakan.map(t => `<div style="display:flex;gap:6px;align-items:flex-start;padding:4px 0;font-size:12px;color:var(--td)"><span style="color:var(--green);flex-shrink:0">✓</span>${t}</div>`).join('');
+    return `<div style="padding:16px 18px;border-bottom:1px solid var(--br)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;border-radius:9px;background:${lb};display:flex;align-items:center;justify-content:center;font-size:18px">${a.icon}</div>
+          <div><div style="font-weight:700;font-size:13.5px;color:var(--td)">${a.nama}</div><div style="font-size:11.5px;color:var(--ts)">${a.jenis}</div></div>
+        </div>
+        <span style="background:${lb};color:${lc};font-size:11px;font-weight:600;padding:3px 10px;border-radius:18px">${ll}</span>
+      </div>
+      <div class="g2" style="gap:10px">
+        <div style="background:var(--pb);border-radius:8px;padding:10px 12px;border:1px solid var(--br)"><div style="font-size:10.5px;font-weight:600;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Masalah Terdeteksi</div>${masalah}</div>
+        <div style="background:#F0FDF4;border-radius:8px;padding:10px 12px;border:1px solid #BBF7D0"><div style="font-size:10.5px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Tindakan Direkomendasikan</div>${tindakan}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════ ANALISIS ════
+function initAnalisis() {
+  const grid = document.getElementById('ins-grid');
+  if (grid) grid.innerHTML = insights.map((ins, i) => `
+    <div class="ins-c" style="background:${ins.bg}" onclick="showInsight(${i})">
+      <div class="ins-ic" style="background:rgba(255,255,255,.6);font-size:18px;justify-content:center">${ins.ic}</div>
+      <div class="ins-t">${ins.t}</div>
+      <div class="ins-d">${ins.d}</div>
+      <span class="ins-tag" style="background:${ins.tbg};color:${ins.tc}">${ins.tag}</span>
+    </div>`).join('');
+  const topR = document.getElementById('top-risk');
+  if (topR) topR.innerHTML = nasabahData.filter(n=>n.status!=='aman').sort((a,b)=>a.skorK-b.skorK).map((n,i)=>`
+    <div class="top-item" onclick="showMini(${n.id})">
+      <div class="top-rank ${i===0?'g1':i===1?'g2':'g3'}">${i+1}</div>
+      <div style="width:28px;height:28px;border-radius:7px;background:${n.bg};display:flex;align-items:center;justify-content:center;font-size:14px">${n.icon}</div>
+      <div style="flex:1"><div style="font-size:12.5px;font-weight:600;color:var(--td)">${n.nama}</div><div style="font-size:11px;color:var(--ts)">${n.jenis}</div></div>
+      <div style="text-align:right"><div style="font-family:var(--fm);font-size:12px;font-weight:600;color:var(--red)">${n.skorK}</div><div style="font-size:10.5px;color:var(--ts)">Kepercayaan</div></div>
+    </div>`).join('');
+  const topB = document.getElementById('top-best');
+  if (topB) topB.innerHTML = nasabahData.filter(n=>n.status==='aman').sort((a,b)=>b.skorU-a.skorU).map((n,i)=>`
+    <div class="top-item" onclick="showMini(${n.id})">
+      <div class="top-rank ${i===0?'g1':i===1?'g2':'g3'}">${i+1}</div>
+      <div style="width:28px;height:28px;border-radius:7px;background:${n.bg};display:flex;align-items:center;justify-content:center;font-size:14px">${n.icon}</div>
+      <div style="flex:1"><div style="font-size:12.5px;font-weight:600;color:var(--td)">${n.nama}</div><div style="font-size:11px;color:var(--ts)">${n.jenis}</div></div>
+      <div style="text-align:right"><div style="font-family:var(--fm);font-size:12px;font-weight:600;color:var(--green)">${n.skorU}</div><div style="font-size:10.5px;color:var(--ts)">Skor Usaha</div></div>
+    </div>`).join('');
+  const rl = document.getElementById('reko-list');
+  if (rl) rl.innerHTML = rekos.map((r,i)=>`
+    <div class="rk-i" onclick="showRekoDetail(${i})">
+      <div class="rk-num">${i+1}</div>
+      <div class="rk-ct">${r.t}</div>
+      <svg width="14" height="14" fill="none" stroke="var(--ts)" viewBox="0 0 24 24" stroke-width="2" style="flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>`).join('');
+  drawAnalisisCharts();
+}
+function showInsight(i) {
+  const ins = insights[i];
+  document.getElementById('ins-title').textContent = ins.ic + ' ' + ins.t;
+  document.getElementById('ins-body').innerHTML = `
+    <div style="background:${ins.bg};border-radius:9px;padding:14px 16px;margin-bottom:-4px">
+      <div style="font-size:13px;color:var(--td);line-height:1.6">${ins.detail}</div>
+    </div>
+    <div class="rk"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div><div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Tag: ${ins.tag}</div><div class="rk-t">${ins.d}</div></div></div>
+    <button class="btn pri" onclick="closeOvD('ov-ins')">Mengerti</button>`;
+  openOv('ov-ins');
+}
+function showRekoDetail(i) {
+  const r = rekos[i];
+  document.getElementById('ins-title').textContent = '💡 Rekomendasi #' + (i+1);
+  document.getElementById('ins-body').innerHTML = `
+    <div style="font-size:13.5px;font-weight:600;color:var(--td);line-height:1.5;margin-bottom:12px">${r.t}</div>
+    <div class="ai-box"><div class="ai-hdr"><div class="dot"></div><span>Langkah Tindakan</span></div>
+      <div style="font-size:12.5px;color:var(--td);line-height:1.6">${r.a}</div></div>
+    <button class="btn pri" onclick="closeOvD('ov-ins')">Siap Dilaksanakan</button>`;
+  openOv('ov-ins');
+}
+
+// ════ PORTAL ════
+function renderPortal() {
+  const subs = JSON.parse(localStorage.getItem(SK) || '[]');
+  const latest = subs.length ? subs[subs.length - 1] : null;
+  const el = document.getElementById('portal-content');
+  if (!el) return;
+  if (latest && latest.status === 'pending') {
+    el.innerHTML = `
+      <div style="max-width:500px;margin:0 auto">
+        <div class="card" style="text-align:center;padding:40px 28px">
+          <div style="font-size:52px;margin-bottom:14px">⏳</div>
+          <div style="font-family:var(--fh);font-weight:700;font-size:18px;color:var(--td);margin-bottom:8px">Pengajuan Sedang Ditinjau</div>
+          <div style="font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6">Data Anda telah diterima dan sedang dalam proses peninjauan oleh tim analis FinSyariah. Harap menunggu konfirmasi.</div>
+          <div class="dc" style="margin-bottom:16px;text-align:left">
+            <div class="dc-row"><span class="dc-k">Nama Usaha</span><span class="dc-v">${latest.namaUsaha}</span></div>
+            <div class="dc-row"><span class="dc-k">Pembiayaan</span><span class="dc-v">${fmtRp(latest.jumlah)}</span></div>
+            <div class="dc-row"><span class="dc-k">Status</span><span class="status-pill pending">⏳ Menunggu Review</span></div>
+            <div class="dc-row"><span class="dc-k">Dikirim</span><span class="dc-v" style="font-family:var(--fm);font-size:11px">${latest.ts}</span></div>
+          </div>
+          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:9px;padding:12px 14px;font-size:12px;color:var(--blue);text-align:left">
+            💡 <strong>Tip:</strong> Buka <strong>Berkas Masuk</strong> di menu sidebar untuk melihat proses review dan analisis pengajuan Anda.
+          </div>
+          <button class="btn" style="margin-top:16px" onclick="localStorage.removeItem('${SK}');renderPortal()">Ajukan Ulang</button>
+        </div>
+      </div>`;
+    return;
+  }
+  if (latest && latest.status === 'approved') {
+    el.innerHTML = `
+      <div style="max-width:500px;margin:0 auto">
+        <div class="card" style="text-align:center;padding:40px 28px">
+          <div style="font-size:56px;margin-bottom:14px">🎉</div>
+          <div style="font-family:var(--fh);font-weight:700;font-size:20px;color:var(--green);margin-bottom:8px">Selamat! Pembiayaan Disetujui</div>
+          <div style="font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6">Pengajuan pembiayaan usaha Anda telah disetujui oleh tim analis FinSyariah. Tim kami akan menghubungi Anda dalam 1–2 hari kerja ke depan untuk proses selanjutnya. Pantau terus perkembangan melalui notifikasi HP Anda.</div>
+          <div class="dc" style="margin-bottom:16px;text-align:left">
+            <div class="dc-row"><span class="dc-k">Nama Usaha</span><span class="dc-v">${latest.namaUsaha}</span></div>
+            <div class="dc-row"><span class="dc-k">Pembiayaan Disetujui</span><span class="dc-v" style="color:var(--green)">${fmtRp(latest.jumlah)}</span></div>
+            <div class="dc-row"><span class="dc-k">Status</span><span class="status-pill approved">✓ Disetujui</span></div>
+          </div>
+          <div style="background:var(--green-l);border:1px solid #A7F3D0;border-radius:9px;padding:12px 14px;font-size:12px;color:var(--green);text-align:left">
+            ✅ Tim FinSyariah akan segera menghubungi Anda di nomor <strong>${latest.hp}</strong> untuk penandatanganan akad dan pencairan dana. Barakallahu fiikum!
+          </div>
+          <button class="btn" style="margin-top:16px" onclick="localStorage.removeItem('${SK}');renderPortal()">Ajukan Baru</button>
+        </div>
+      </div>`;
+    return;
+  }
+  if (latest && latest.status === 'rejected') {
+    el.innerHTML = `
+      <div style="max-width:500px;margin:0 auto">
+        <div class="card" style="text-align:center;padding:40px 28px">
+          <div style="font-size:52px;margin-bottom:14px">😔</div>
+          <div style="font-family:var(--fh);font-weight:700;font-size:18px;color:var(--red);margin-bottom:8px">Pengajuan Belum Dapat Disetujui</div>
+          <div style="font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6">Kami memohon maaf, pengajuan pembiayaan Anda belum dapat disetujui pada saat ini. Hal ini semata-mata untuk menjaga kemaslahatan bersama. Kami mengundang Anda untuk berkonsultasi lebih lanjut dengan tim FinSyariah.</div>
+          <div style="background:var(--red-l);border:1px solid #FECACA;border-radius:9px;padding:12px 14px;font-size:12px;color:var(--red);text-align:left;margin-bottom:16px">
+            💬 Hubungi CS FinSyariah atau gunakan <strong>SyariBot</strong> untuk mendapatkan panduan perbaikan pengajuan Anda.
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <button class="btn" onclick="localStorage.removeItem('${SK}');renderPortal()">Ajukan Ulang</button>
+            <button class="btn pri" onclick="nav('cs')">Tanya SyariBot →</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div style="max-width:640px;margin:0 auto">
+      <div class="card">
+        <div class="c-hdr" style="background:linear-gradient(135deg,#EFF6FF,#F0FDF4)">
+          <div class="c-t">📋 Formulir Pengajuan Pembiayaan Syariah</div>
+          <span class="sy-tag">✦ Amanah & Transparan</span>
+        </div>
+        <div style="padding:20px 22px">
+          <div class="form-g" id="portal-form">
+            <div class="form-row"><label>Nama Lengkap *</label><input type="text" id="f-nama" placeholder="Sesuai KTP"></div>
+            <div class="form-row"><label>NIK (16 Digit) *</label><input type="text" id="f-nik" placeholder="3578XXXXXXXXXXXX" maxlength="16"></div>
+            <div class="form-row"><label>Nama Usaha *</label><input type="text" id="f-usaha" placeholder="Contoh: Warung Makan Bu Sari"></div>
+            <div class="form-row"><label>Jenis Usaha *</label>
+              <select id="f-jenis"><option value="">-- Pilih Jenis --</option><option>Kuliner / Makanan & Minuman</option><option>Perdagangan / Sembako</option><option>Jasa / Laundry</option><option>Otomotif / Bengkel</option><option>Pertanian / Perkebunan</option><option>Lainnya</option></select>
+            </div>
+            <div class="form-row"><label>Omzet Bulanan (Rp) *</label><input type="number" id="f-omzet" placeholder="Contoh: 5000000"></div>
+            <div class="form-row"><label>No. HP Aktif *</label><input type="tel" id="f-hp" placeholder="08XXXXXXXXXX"></div>
+            <div class="form-row full"><label>Jumlah Pembiayaan Diajukan (Rp) *</label><input type="number" id="f-jumlah" placeholder="Contoh: 10000000"></div>
+            <div class="form-row">
+              <label>Foto KTP Asli *</label>
+              <div class="file-area" onclick="this.querySelector('input').click()">
+                <input type="file" accept="image/*" style="display:none" onchange="previewFile(this,'prev-ktp','lbl-ktp')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <p id="lbl-ktp">Klik untuk upload foto KTP</p>
+                <p class="ft">JPG, PNG — Maks 5MB</p>
+              </div>
+              <div id="prev-ktp" style="display:none;margin-top:6px;font-size:11.5px;color:var(--green);background:var(--green-l);padding:5px 10px;border-radius:6px"></div>
+            </div>
+            <div class="form-row">
+              <label>Foto Pendukung Usaha *</label>
+              <div class="file-area" onclick="this.querySelector('input').click()">
+                <input type="file" accept="image/*" style="display:none" onchange="previewFile(this,'prev-usaha','lbl-usaha')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <p id="lbl-usaha">Klik untuk upload foto usaha</p>
+                <p class="ft">Foto tampak depan usaha, stok, atau aktivitas</p>
+              </div>
+              <div id="prev-usaha" style="display:none;margin-top:6px;font-size:11.5px;color:var(--green);background:var(--green-l);padding:5px 10px;border-radius:6px"></div>
+            </div>
+            <div class="form-row full">
+              <div style="background:var(--blue-l);border:1px solid #BFDBFE;border-radius:9px;padding:12px 14px;font-size:12px;color:var(--blue);line-height:1.55">
+                ℹ️ Data yang Anda masukkan akan divalidasi secara otomatis oleh sistem FinSyariah menggunakan cross-validation berbasis AI. Sistem ini memastikan transparansi dan keadilan dalam proses pembiayaan syariah.
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <button class="btn" onclick="renderPortal()">Reset Form</button>
+            <button class="btn pri lg" onclick="submitPortal()">Kirim Pengajuan →</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function previewFile(input, prevId, lblId) {
+  if (input.files && input.files[0]) {
+    document.getElementById(prevId).style.display = 'block';
+    document.getElementById(prevId).textContent = '✓ File dipilih: ' + input.files[0].name;
+    document.getElementById(lblId).textContent = '✓ ' + input.files[0].name;
+  }
+}
+
+function submitPortal() {
+  const nama = document.getElementById('f-nama').value.trim();
+  const nik  = document.getElementById('f-nik').value.trim();
+  const usaha= document.getElementById('f-usaha').value.trim();
+  const jenis= document.getElementById('f-jenis').value;
+  const omzet= parseInt(document.getElementById('f-omzet').value) || 0;
+  const hp   = document.getElementById('f-hp').value.trim();
+  const jumlah=parseInt(document.getElementById('f-jumlah').value) || 0;
+  if (!nama || !nik || !usaha || !jenis || !omzet || !hp || !jumlah) {
+    showResultModal('⚠️', 'Formulir Belum Lengkap', 'Harap isi semua field yang bertanda (*) sebelum mengirim pengajuan.', false);
+    return;
+  }
+  if (nik.length !== 16) { showResultModal('⚠️','NIK Tidak Valid','NIK harus terdiri dari 16 digit angka.',false); return; }
+  const subs = JSON.parse(localStorage.getItem(SK) || '[]');
+  const id = Date.now();
+  const ts = new Date().toLocaleString('id-ID');
+  subs.push({id,nama,nik,namaUsaha:usaha,jenis,omzet,hp,jumlah,status:'pending',ts});
+  localStorage.setItem(SK, JSON.stringify(subs));
+  document.getElementById('bk-badge').style.display = 'flex';
+  showResultModal('📨','Pengajuan Berhasil Dikirim!','Data Anda telah diterima sistem FinSyariah dan sedang dalam antrian peninjauan. Buka menu Berkas Masuk untuk memantau status.',true);
+  setTimeout(() => { closeOvD('ov-result'); renderPortal(); }, 3500);
+}
+
+// ════ BERKAS MASUK ════
+function renderBerkas() {
+  const subs = JSON.parse(localStorage.getItem(SK) || '[]');
+  const el = document.getElementById('berkas-content');
+  if (!el) return;
+  if (!subs.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;padding:40px 24px">
+      <div style="font-size:48px;margin-bottom:12px">📂</div>
+      <div style="font-family:var(--fh);font-weight:700;font-size:16px;color:var(--td);margin-bottom:6px">Belum Ada Berkas Masuk</div>
+      <div style="font-size:12.5px;color:var(--ts);margin-bottom:16px">Pengajuan pembiayaan dari nasabah akan muncul di sini secara real-time.</div>
+      <button class="btn pri" onclick="nav('portal')">Coba Portal Nasabah →</button>
+    </div>`;
+    return;
+  }
+  el.innerHTML = subs.map(s => {
+    const ratio = s.jumlah / s.omzet;
+    const ai = genAI(s, ratio);
+    const stPill = s.status === 'pending' ? '<span class="status-pill pending">⏳ Menunggu Review</span>' :
+                   s.status === 'approved' ? '<span class="status-pill approved">✓ Disetujui</span>' :
+                   '<span class="status-pill rejected">✕ Ditolak</span>';
+    const actions = s.status === 'pending' ? `
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn gre" onclick="actionBerkas(${s.id},'approved')">✓ Setujui Pembiayaan</button>
+        <button class="btn red" onclick="actionBerkas(${s.id},'rejected')">✕ Tolak Pengajuan</button>
+      </div>` : `<div style="margin-top:12px;font-size:12px;color:var(--ts);font-style:italic">Tindakan telah dilakukan pada ${s.ts}</div>`;
+    return `<div class="bk-card" style="margin-bottom:14px">
+      <div class="bk-hdr">
+        <div><div class="bk-name">${s.namaUsaha}</div><div class="bk-sub">${s.jenis} · ${s.nama} · ${s.ts}</div></div>
+        ${stPill}
+      </div>
+      <div class="bk-grid">
+        <div class="bk-f"><div class="bk-fl">Pembiayaan Diminta</div><div class="bk-fv">${fmtRp(s.jumlah)}</div></div>
+        <div class="bk-f"><div class="bk-fl">Omzet Bulanan</div><div class="bk-fv">${fmtRp(s.omzet)}</div></div>
+        <div class="bk-f"><div class="bk-fl">Rasio Pembiayaan</div><div class="bk-fv" style="color:${ratio>3?'var(--red)':ratio>2?'var(--orange)':'var(--green)'}">×${ratio.toFixed(1)} <small>omzet</small></div></div>
+      </div>
+      <div class="ai-box">
+        <div class="ai-hdr"><div class="dot"></div><span>Analisis AI FinSyariah</span></div>
+        ${ai}
+      </div>
+      ${actions}
+    </div>`;
+  }).join('');
+}
+
+function genAI(s, ratio) {
+  const lines = [];
+  if (ratio > 4) lines.push({ic:'e',t:'Jumlah pembiayaan sangat tinggi ('+ratio.toFixed(1)+'× omzet). Risiko gagal bayar sangat tinggi — tidak disarankan tanpa agunan tambahan.'});
+  else if (ratio > 2.5) lines.push({ic:'w',t:'Pembiayaan melebihi 2.5× omzet bulanan. Perlu kajian mendalam sebelum disetujui. Pertimbangkan pembiayaan bertahap.'});
+  else lines.push({ic:'o',t:'Rasio pembiayaan terhadap omzet wajar ('+ratio.toFixed(1)+'×). Layak untuk diproses lebih lanjut.'});
+  if (s.omzet < 2000000) lines.push({ic:'w',t:'Omzet bulanan di bawah Rp 2jt. Rekomendasikan pembiayaan awal maksimal Rp '+ fmtRp(s.omzet * 2)+' untuk nasabah baru.'});
+  else lines.push({ic:'o',t:'Omzet '+fmtRp(s.omzet)+'/bulan — memadai sebagai basis perhitungan bagi hasil.'});
+  lines.push({ic:'o',t:'Estimasi nisbah bagi hasil awal: '+Math.min(65,50+Math.floor(s.omzet/1000000)*3)+'% Bank : '+(50-Math.min(15,Math.floor(s.omzet/1000000)*3))+'% Nasabah (dapat direview tiap 3 bulan).'});
+  lines.push({ic:'i',t:'Rekomendasi: '+(ratio>3?'Pertimbangkan penolakan atau pengurangan jumlah pembiayaan hingga 2× omzet.':'Dapat diproses. Lakukan verifikasi identitas dan survei lapangan singkat.')});
+  return lines.map(l=>`
+    <div class="ai-line">
+      <svg fill="none" stroke="${l.ic==='e'?'var(--red)':l.ic==='w'?'var(--orange)':'var(--green)'}" viewBox="0 0 24 24" stroke-width="2">
+        ${l.ic==='e'?'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>':l.ic==='w'?'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/>':'<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>'}
+      </svg>
+      <span>${l.t}</span>
+    </div>`).join('');
+}
+
+function actionBerkas(id, action) {
+  const subs = JSON.parse(localStorage.getItem(SK) || '[]');
+  const idx = subs.findIndex(s => s.id === id);
+  if (idx < 0) return;
+  subs[idx].status = action;
+  localStorage.setItem(SK, JSON.stringify(subs));
+  if (action === 'approved') {
+    showResultModal('🎉','Pembiayaan Disetujui!','Pengajuan pembiayaan nasabah <strong>'+subs[idx].namaUsaha+'</strong> telah Anda setujui. Nasabah akan dihubungi tim FinSyariah dalam 1–2 hari kerja untuk proses akad dan pencairan. Barakallahu fiikum.',true);
+  } else {
+    showResultModal('📋','Pengajuan Ditolak','Pengajuan dari <strong>'+subs[idx].namaUsaha+'</strong> telah ditolak dan nasabah akan mendapatkan notifikasi beserta saran perbaikan. Terima kasih atas kebijaksanaan Anda dalam menjaga kesehatan portofolio.',false);
+  }
+  setTimeout(() => { closeOvD('ov-result'); renderBerkas(); }, 3200);
+}
+
+function refreshBerkas() { renderBerkas(); }
+
+// ════ LAPORAN TRANSAKSI ════
+function renderLaporan() {
+  const el = document.getElementById('laporan-content');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="g2" style="align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="c-hdr"><div class="c-t">📤 Upload Bukti Transaksi</div></div>
+          <div style="padding:18px">
+            <div style="margin-bottom:12px">
+              <div class="tabs" style="margin-bottom:12px">
+                <button class="tab active" onclick="lapTab(this,'qris')">📱 QRIS</button>
+                <button class="tab" onclick="lapTab(this,'transfer')">🏦 Transfer Bank</button>
+                <button class="tab" onclick="lapTab(this,'nota')">🧾 Nota/Struk</button>
+              </div>
+              <div id="lap-hint" style="font-size:12px;color:var(--ts);margin-bottom:12px;background:var(--blue-l);border-radius:7px;padding:9px 12px;border:1px solid #BFDBFE">💡 Upload screenshot/foto bukti transaksi QRIS Anda. Sistem AI akan membaca dan memverifikasi secara otomatis.</div>
+            </div>
+            <div class="upload-z" onclick="this.querySelector('input').click()" id="lap-zone">
+              <input type="file" accept="image/*" style="display:none" onchange="lapUpload(this)">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <h3>Upload Bukti Transaksi</h3>
+              <p>Drag & drop atau klik untuk memilih file</p>
+            </div>
+            <div id="lap-preview" style="display:none;margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="c-hdr"><div class="c-t">🧑‍💼 Pilih Nasabah</div></div>
+          <div style="padding:14px">
+            <select id="lap-nasabah" style="width:100%;margin-bottom:10px">
+              <option value="">-- Pilih Nasabah --</option>
+              ${nasabahData.map(n => `<option value="${n.id}">${n.icon} ${n.nama}</option>`).join('')}
+            </select>
+            <div style="font-size:12px;color:var(--ts)">Bukti transaksi akan dikaitkan dengan data monitoring nasabah yang dipilih.</div>
+          </div>
+        </div>
+        <button class="btn pri lg" onclick="analyzeTransaction()">🔍 Analisis Otomatis AI</button>
+      </div>
+      <div id="lap-result" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" style="padding:22px;text-align:center">
+          <div style="font-size:40px;margin-bottom:10px">🤖</div>
+          <div style="font-family:var(--fh);font-weight:600;font-size:14px;color:var(--td);margin-bottom:6px">AI Siap Menganalisis</div>
+          <div style="font-size:12px;color:var(--ts);line-height:1.6">Upload bukti transaksi dan pilih nasabah, lalu klik <strong>Analisis Otomatis AI</strong> untuk mendapatkan hasil verifikasi dan dampak terhadap bagi hasil.</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+let lapFile = null;
+function lapUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  lapFile = input.files[0];
+  document.getElementById('lap-preview').style.display = 'block';
+  document.getElementById('lap-preview').innerHTML = `<div style="display:flex;align-items:center;gap:8px;background:var(--green-l);padding:8px 12px;border-radius:8px;border:1px solid #A7F3D0;font-size:12.5px;color:var(--green)"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>File siap: ${lapFile.name}</div>`;
+}
+function lapTab(el, type) {
+  document.querySelectorAll('#laporan-content .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const hints = {qris:'💡 Upload screenshot/foto bukti transaksi QRIS Anda. Sistem AI akan membaca dan memverifikasi secara otomatis.',transfer:'💡 Upload bukti transfer bank (BCA, Mandiri, BRI, BSI, dll). Pastikan nominal dan tanggal terlihat jelas.',nota:'💡 Upload foto nota pembelian atau struk kasir. Sistem akan mendeteksi nominal dan tanggal transaksi.'};
+  document.getElementById('lap-hint').textContent = hints[type] || '';
+}
+function analyzeTransaction() {
+  const nId = parseInt(document.getElementById('lap-nasabah').value);
+  const n = nasabahData.find(x=>x.id===nId);
+  const el = document.getElementById('lap-result');
+  if (!n) { el.innerHTML='<div class="card" style="padding:18px;text-align:center;color:var(--orange)">⚠️ Pilih nasabah terlebih dahulu</div>'; return; }
+  el.innerHTML = `<div class="card" style="padding:20px;text-align:center"><div class="spin" style="width:36px;height:36px;border:3px solid var(--br);border-top-color:var(--blue);border-radius:50%;margin:0 auto 12px"></div><div style="font-size:13px;color:var(--ts)">AI sedang menganalisis transaksi...</div></div>`;
+  setTimeout(() => {
+    const amt = Math.floor(Math.random() * 800000 + 200000);
+    const prevOmzet = n.omzet[n.omzet.length-1] * 1000000 / 12;
+    const ratio = amt / prevOmzet;
+    const nisbah = ratio >= 1 ? 38 : ratio >= 0.7 ? 35 : 30;
+    const trustDelta = lapFile ? '+3' : '+1';
+    el.innerHTML = `
+      <div class="card">
+        <div class="c-hdr" style="background:linear-gradient(135deg,#F0FDF4,#EFF6FF)">
+          <div class="c-t" style="color:var(--green)">✅ Hasil Verifikasi AI</div>
+          <span style="font-size:10px;background:var(--green-l);color:var(--green);padding:2px 8px;border-radius:9px;font-weight:700">TERVERIFIKASI</span>
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+          <div class="ai-box">
+            <div class="ai-hdr"><div class="dot"></div><span>Hasil Deteksi</span></div>
+            <div class="ai-line"><svg fill="none" stroke="var(--green)" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span>Nominal terdeteksi: <strong>${fmtRp(amt)}</strong></span></div>
+            <div class="ai-line"><svg fill="none" stroke="var(--green)" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span>Tanggal transaksi: <strong>${new Date().toLocaleDateString('id-ID')}</strong></span></div>
+            <div class="ai-line"><svg fill="none" stroke="var(--green)" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg><span>Sumber: <strong>${lapFile?lapFile.name.substring(0,25):'Simulasi bukti transaksi'}</strong></span></div>
+            <div class="ai-line"><svg fill="none" stroke="var(--blue)" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Skor kepercayaan nasabah diperbarui: <strong>${n.skorK} → ${Math.min(100,n.skorK+3)}</strong> (${trustDelta} poin)</span></div>
+          </div>
+          <div style="background:var(--blue-l);border:1px solid #BFDBFE;border-radius:9px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">💰 Dampak terhadap Bagi Hasil</div>
+            <div style="font-size:12.5px;color:var(--td);line-height:1.6">Berdasarkan omzet periode ini (${fmtRp(amt)}), nisbah bagi hasil diperbarui menjadi: <strong style="font-size:16px;color:var(--blue)">${100-nisbah}% Bank : ${nisbah}% Nasabah</strong><br><span style="font-size:11.5px;color:var(--ts)">Review otomatis setiap 3 bulan · Fleksibel mengikuti kondisi usaha nyata</span></div>
+          </div>
+          <button class="btn pri" onclick="renderLaporan();lapFile=null">Upload Bukti Lain</button>
+        </div>
+      </div>`;
+  }, 2000);
+}
+
+// ════ SYARIBOT ════
+const botKnowledge = [
+  {keys:['mudharabah','bagi hasil','kerja sama'], ans:'<strong>Mudharabah</strong> adalah akad kerja sama usaha antara FinSyariah sebagai penyedia modal (shahibul maal) dan Anda sebagai pengelola usaha (mudharib).<br><br>Keunggulan utama sistem FinSyariah: nisbah bagi hasil <em>fleksibel</em> — mengikuti kondisi omzet usaha nyata, bukan angka tetap seperti bunga konvensional. Jika usaha sedang lesu, nisbah Anda dikurangi. Jika usaha tumbuh, nisbah meningkat. FinSyariah benar-benar menjadi <em>mitra</em>, bukan kreditur.'},
+  {keys:['murabahah','jual beli','barang'], ans:'<strong>Murabahah</strong> adalah akad jual beli, di mana FinSyariah membeli barang/aset yang Anda butuhkan, lalu menjualnya kepada Anda dengan harga pokok + keuntungan yang disepakati di awal.<br><br>Contoh: Anda butuh mesin cuci Rp 5jt untuk laundry. FinSyariah membeli dan menjual ke Anda seharga Rp 5.5jt dengan cicilan 12 bulan. Harga sudah pasti, tidak ada bunga bergulung.'},
+  {keys:['ijarah','sewa','menyewa'], ans:'<strong>Ijarah</strong> adalah akad sewa-menyewa. FinSyariah membeli aset (mesin, kendaraan, dll) dan menyewakannya kepada Anda dengan biaya sewa yang disepakati.<br><br>Setelah masa sewa berakhir, ada opsi kepemilikan (Ijarah Muntahiya Bittamlik / IMBT). Cocok untuk usaha bengkel, laundry, atau usaha yang butuh peralatan mahal.'},
+  {keys:['cara daftar','mendaftar','pendaftaran','register','daftar'], ans:'Cara mendaftar pembiayaan FinSyariah sangat mudah:<br><br>1. Buka menu <strong>Portal Pembiayaan</strong> di sidebar<br>2. Isi formulir: nama, NIK, nama usaha, omzet, no HP, dan jumlah pembiayaan<br>3. Upload foto KTP dan foto usaha<br>4. Klik <em>Kirim Pengajuan</em><br>5. Tim analis akan mereview dalam 1–3 hari kerja<br>6. Notifikasi disetujui/ditolak dikirim ke HP Anda<br><br>Mudah, cepat, dan transparan! 😊'},
+  {keys:['syarat','persyaratan','dokumen','ktp'], ans:'Persyaratan pengajuan pembiayaan FinSyariah:<br><br>✅ WNI usia 18–65 tahun<br>✅ Memiliki usaha aktif minimal 3 bulan<br>✅ KTP/NIK aktif<br>✅ No. HP aktif<br>✅ Foto tampak depan usaha<br>✅ Data omzet usaha (perkiraan)<br><br>Tidak perlu agunan untuk pembiayaan <em>di bawah Rp 10jt</em> (untuk nasabah baru). FinSyariah percaya pada kejujuran dan transparansi data.'},
+  {keys:['bagi hasil','nisbah','bunga','riba'], ans:'FinSyariah menggunakan sistem <strong>bagi hasil fleksibel</strong>, bukan bunga tetap seperti bank konvensional.<br><br>Perbedaan mendasar:<br>• <em>Bank Konvensional:</em> bunga tetap, meski usaha rugi Anda tetap bayar penuh<br>• <em>FinSyariah:</em> nisbah mengikuti omzet nyata — usaha turun → nisbah Anda dikurangi; usaha bagus → nisbah meningkat<br><br>Ini bukan sekadar label "syariah" — ini adalah sistem yang benar-benar berprinsip kemitraan (musyarakah spirit).'},
+  {keys:['lama','berapa lama','proses','review'], ans:'Estimasi waktu proses pembiayaan FinSyariah:<br><br>⏱️ Review pengajuan: <strong>1–3 hari kerja</strong><br>📞 Konfirmasi dari tim: <strong>1–2 hari</strong> setelah disetujui<br>🤝 Penandatanganan akad: <strong>bisa digital</strong><br>💰 Pencairan dana: <strong>1–2 hari</strong> setelah akad<br><br>Total estimasi: 4–7 hari kerja. Lebih cepat dari kebanyakan lembaga keuangan konvensional!'},
+  {keys:['qris','transaksi digital','upload bukti'], ans:'FinSyariah sangat menganjurkan penggunaan <strong>QRIS</strong> untuk transaksi usaha karena:<br><br>✅ Data otomatis terverifikasi sistem<br>✅ Meningkatkan <em>Skor Kepercayaan Data</em> Anda<br>✅ Mempercepat proses review pembiayaan<br>✅ Dasar perhitungan bagi hasil yang lebih akurat<br><br>Nasabah aktif QRIS mendapatkan prioritas review dan potensi nisbah bagi hasil lebih menguntungkan!'},
+  {keys:['bangkrut','rugi','gagal bayar','usaha tutup'], ans:'FinSyariah memahami risiko usaha adalah hal yang manusiawi. Prinsip syariah justru melindungi Anda:<br><br>🤝 Jika usaha mengalami kerugian <em>murni bukan karena kelalaian</em>, FinSyariah berbagi beban sesuai prinsip Mudharabah<br>📉 Nisbah bagi hasil otomatis turun mengikuti kondisi omzet<br>🔍 Sistem kami mendeteksi tanda-tanda penurunan sejak awal agar bisa segera dibantu<br>💬 Ada konsultasi bisnis gratis via SyariBot & tim lapangan kami<br><br>Kami mitra, bukan rentenir 😊'},
+  {keys:['hub','kontak','cs','layanan'], ans:'Kontak Layanan FinSyariah:<br><br>📞 CS Pusat: 0800-SYARIAH (Bebas Pulsa)<br>💬 SyariBot AI: Anda sedang berbicara dengannya! 🤖<br>🏢 Kantor Pusat: Jl. Basuki Rahmat No. 88, Surabaya<br>📱 WhatsApp: 0812-SYARIAH<br>🌐 Website: finsyariah.id<br>⏰ Jam Operasional: Senin–Jumat 08.00–17.00 WIB<br><br>Kami siap melayani dengan sepenuh hati! 🌙'}
+];
+
+function getBotRes(msg) {
+  const q = msg.toLowerCase();
+  for (const b of botKnowledge) {
+    if (b.keys.some(k => q.includes(k))) return b.ans;
+  }
+  if (q.length < 5) return 'Bisa tolong ceritakan lebih detail? Saya siap membantu Anda! 😊';
+  return 'Terima kasih atas pertanyaannya! Untuk pertanyaan spesifik ini, Anda dapat menghubungi tim CS FinSyariah atau mengunjungi kantor kami. Coba tanyakan tentang <em>Mudharabah, Murabahah, cara daftar, syarat pembiayaan,</em> atau <em>sistem bagi hasil</em> — saya siap jelaskan! 🌙';
+}
+
+function sendChat() {
+  const inp = document.getElementById('chat-in');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  const msgs = document.getElementById('chat-msgs');
+  msgs.innerHTML += `<div class="msg-b user"><div class="msg-av user">A</div><div class="bubble user">${msg}</div></div>`;
+  msgs.innerHTML += `<div class="msg-b" id="typing-ind"><div class="msg-av bot">S</div><div class="bubble bot" style="padding:6px 13px"><div class="bot-typing"><span></span><span></span><span></span></div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    document.getElementById('typing-ind').remove();
+    msgs.innerHTML += `<div class="msg-b"><div class="msg-av bot">S</div><div class="bubble bot">${getBotRes(msg)}</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000 + Math.random() * 600);
+}
+
+// ════ CHARTS ════
+function drawLineChart(id, data) {
+  const cv = document.getElementById(id);
+  if (!cv) return;
+  cv.width = cv.parentElement.offsetWidth;
+  cv.height = parseInt(cv.getAttribute('height')) || 130;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const p = {t:10,r:12,b:24,l:36};
+  const max = Math.max(...data) * 1.12, min = Math.min(...data) * 0.88;
+  const xS = (W-p.l-p.r)/(data.length-1), yS = (H-p.t-p.b)/(max-min);
+  const pts = data.map((v,i)=>({x:p.l+i*xS,y:H-p.b-(v-min)*yS}));
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=p.t+(H-p.t-p.b)*i/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();ctx.fillStyle='#94A3B8';ctx.font='9px IBM Plex Mono';ctx.textAlign='right';ctx.fillText(Math.round(max-(max-min)*i/4),p.l-3,y+3);}
+  const g=ctx.createLinearGradient(0,p.t,0,H-p.b);g.addColorStop(0,'rgba(0,87,184,.15)');g.addColorStop(1,'rgba(0,87,184,0)');
+  ctx.beginPath();ctx.moveTo(pts[0].x,H-p.b);pts.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.lineTo(pts[pts.length-1].x,H-p.b);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);pts.forEach((pt,i)=>{if(i>0){const prev=pts[i-1];const cx=(prev.x+pt.x)/2;ctx.bezierCurveTo(cx,prev.y,cx,pt.y,pt.x,pt.y);}});
+  ctx.strokeStyle='#0057B8';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  [0,Math.floor(data.length/2),data.length-1].forEach(i=>{ctx.beginPath();ctx.arc(pts[i].x,pts[i].y,4,0,Math.PI*2);ctx.fillStyle='#0057B8';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();});
+}
+function drawBarChart(id, bd) {
+  const cv = document.getElementById(id);
+  if (!cv) return;
+  cv.width = cv.parentElement.offsetWidth;
+  cv.height = parseInt(cv.getAttribute('height')) || 130;
+  const ctx = cv.getContext('2d');
+  const W=cv.width,H=cv.height,p={t:14,r:10,b:24,l:28};
+  const max=Math.max(...bd.a,...bd.b)*1.15,bw=(W-p.l-p.r)/bd.labels.length,bx=bw*.32,yS=(H-p.t-p.b)/max;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;
+  [0,.25,.5,.75,1].forEach(f=>{const y=p.t+(H-p.t-p.b)*f;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();});
+  bd.labels.forEach((l,i)=>{
+    const cx=p.l+i*bw+bw/2;
+    const h1=bd.a[i]*yS,h2=bd.b[i]*yS;
+    rrect(ctx,cx-bx-1.5,H-p.b-h1,bx,h1,3);ctx.fillStyle='#0057B8';ctx.fill();
+    rrect(ctx,cx+1.5,H-p.b-h2,bx,h2,3);ctx.fillStyle='#06B6D4';ctx.fill();
+    ctx.fillStyle='#94A3B8';ctx.font='9px IBM Plex Mono';ctx.textAlign='center';ctx.fillText(l,cx,H-6);
+  });
+  ctx.fillStyle='#0057B8';ctx.fillRect(p.l,4,9,5);ctx.fillStyle='#475569';ctx.font='9px IBM Plex Sans';ctx.textAlign='left';ctx.fillText('QRIS',p.l+12,10);
+  ctx.fillStyle='#06B6D4';ctx.fillRect(p.l+48,4,9,5);ctx.fillText('Laporan',p.l+60,10);
+}
+function drawSmallLine(cv, data, color) {
+  cv.width = cv.parentElement.offsetWidth;
+  cv.height = 100;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,p={t:6,r:8,b:20,l:32};
+  const max=Math.max(...data)*1.1,min=0;
+  const xS=(W-p.l-p.r)/(data.length-1),yS=(H-p.t-p.b)/(max-min||1);
+  const pts=data.map((v,i)=>({x:p.l+i*xS,y:H-p.b-(v-min)*yS}));
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=p.t+(H-p.t-p.b)*i/3;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();ctx.fillStyle='#94A3B8';ctx.font='8px IBM Plex Mono';ctx.textAlign='right';ctx.fillText(Math.round(max-max*i/3)+'jt',p.l-2,y+3);}
+  ctx.fillStyle='#94A3B8';ctx.font='8px IBM Plex Mono';ctx.textAlign='center';
+  ['Jan','Mar','May','Jul','Sep','Nov'].forEach((m,i)=>{const idx=Math.floor(i*(data.length-1)/5);if(pts[idx])ctx.fillText(m,pts[idx].x,H-4);});
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,color+'30');g.addColorStop(1,color+'00');
+  ctx.beginPath();ctx.moveTo(pts[0].x,H-p.b);pts.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.lineTo(pts[pts.length-1].x,H-p.b);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();pts.forEach((pt,i)=>{i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y);});
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+}
+function drawAnalisisCharts() {
+  const aLine = document.getElementById('a-line');
+  if (aLine) drawLineChart('a-line',[38,42,45,48,50,52,55,58,60,58,62,65,68,66,70,72,68,74,76,72,78,80,75,78,82,85,80,84,86,88]);
+  const aBar = document.getElementById('a-bar');
+  if (aBar) {
+    const cv=aBar; cv.width=cv.parentElement.offsetWidth; cv.height=160;
+    const ctx=cv.getContext('2d');
+    const W=cv.width,H=cv.height,p={t:14,r:10,b:40,l:28};
+    const names=['Roti Amanah','Warung Sejahtera','Kedai Maju','Bengkel Jaya','Laundry BK','W. Barokah'];
+    const vals=[82,50,45,70,74,35];
+    const colors=['#059669','#D97706','#DC2626','#059669','#059669','#DC2626'];
+    const bw=(W-p.l-p.r)/names.length,bx=bw*.55,yS=(H-p.t-p.b)/100;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#E2E8F0';ctx.lineWidth=1;
+    [0,.25,.5,.75,1].forEach(f=>{const y=p.t+(H-p.t-p.b)*f;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();});
+    names.forEach((n,i)=>{
+      const cx=p.l+i*bw+bw/2,h=vals[i]*yS;
+      rrect(ctx,cx-bx/2,H-p.b-h,bx,h,4);ctx.fillStyle=colors[i]+'CC';ctx.fill();
+      ctx.fillStyle='#475569';ctx.font='9px IBM Plex Sans';ctx.textAlign='center';
+      const words=n.split(' ');ctx.fillText(words[0],cx,H-p.b+14);if(words[1])ctx.fillText(words[1],cx,H-p.b+24);
+      ctx.fillStyle=colors[i];ctx.font='bold 10px IBM Plex Mono';ctx.fillText(vals[i],cx,H-p.b-h-4);
+    });
+  }
+}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+// ════ MODAL HELPERS ════
+function openOv(id) { document.getElementById(id).classList.add('open'); }
+function closeOv(id, e) { if (e.target === document.getElementById(id)) document.getElementById(id).classList.remove('open'); }
+function closeOvD(id) { document.getElementById(id).classList.remove('open'); }
+function showResultModal(em, title, msg, isGood) {
+  document.getElementById('result-body').innerHTML = `
+    <div style="font-size:54px;margin-bottom:14px">${em}</div>
+    <div style="font-family:var(--fh);font-weight:700;font-size:18px;color:${isGood?'var(--green)':'var(--orange)'};margin-bottom:8px">${title}</div>
+    <div style="font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6">${msg}</div>
+    <div style="font-size:12px;color:var(--ts);font-style:italic">Menutup otomatis dalam beberapa detik...</div>`;
+  openOv('ov-result');
+}
+
+// ════ UTILS ════
+function fmtRp(n) { return 'Rp ' + parseInt(n).toLocaleString('id-ID'); }
+function showAddNasabah() {
+  document.getElementById('ins-title').textContent = '+ Tambah Nasabah Baru';
+  document.getElementById('ins-body').innerHTML = `<div style="text-align:center;padding:12px"><div style="font-size:36px;margin-bottom:10px">🚀</div><div style="font-size:13px;color:var(--ts);line-height:1.6">Fitur penambahan nasabah manual akan tersedia dalam versi selanjutnya.<br><br>Nasabah dapat mendaftar mandiri melalui <strong>Portal Pembiayaan</strong>.</div><button class="btn pri" style="margin-top:12px" onclick="closeOvD('ov-ins');nav('portal')">Buka Portal Pembiayaan →</button></div>`;
+  openOv('ov-ins');
+}
+
+// Period buttons
+document.querySelectorAll('.period .pb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.period').querySelectorAll('.pb').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ════ INIT ════
+window.addEventListener('load', () => {
+  renderDashTable();
+  drawLineChart('c-line', getDashLine());
+  drawBarChart('c-bar', getDashBar());
+  const h = window.location.hash.replace('#','');
+  if (h && document.getElementById('page-'+h)) nav(h);
+});
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash.replace('#','');
+  if (h && document.getElementById('page-'+h)) nav(h);
+});
+window.addEventListener('resize', () => {
+  if (document.getElementById('page-dashboard').classList.contains('active')) {
+    drawLineChart('c-line', getDashLine());
+    drawBarChart('c-bar', getDashBar());
+  }
+  if (document.getElementById('page-analisis').classList.contains('active')) drawAnalisisCharts();
+});
+</script>
+</body>
+</html>
